@@ -719,7 +719,9 @@ screens.cloud = () => {
   const isNew = cloudMode === 'new' && !cloud.s;
   return head + `${cloud.s ? '' : `<div class="chips" style="margin-bottom:16px">${chip('cloudmode', 'new', t('建立帳號', 'Create account'), isNew)}${chip('cloudmode', 'in', t('我有帳號', 'I have an account'), !isNew)}</div>`}
     <form id="enter"><label class="field"><span>Email</span><input type="email" name="email" value="${h(cloud.s?.email || cloudMail)}" autocomplete="username" autocapitalize="off" required></label>
-    <label class="field"><span>${t('密碼', 'Password')}</span><input type="password" name="pw" autocomplete="${isNew ? 'new-password' : 'current-password'}" ${isNew ? `minlength="8" placeholder="${t('至少 8 個字', 'At least 8 characters')}"` : ''} required></label><div class="err" role="alert"></div>
+    <label class="field"><span>${t('密碼', 'Password')}</span><input type="password" name="pw" autocomplete="${isNew ? 'new-password' : 'current-password'}" ${isNew ? `minlength="8" placeholder="${t('至少 8 個字', 'At least 8 characters')}"` : ''} required></label>
+    ${isNew ? `<label class="field"><span>${t('再輸入一次密碼', 'Type the password again')}</span><input type="password" name="pw2" autocomplete="new-password" required></label>` : ''}
+    <button type="button" class="btn slim" style="margin-bottom:16px" data-act="showpw" aria-pressed="false">${t('顯示密碼', 'Show password')}</button><div class="err" role="alert"></div>
     <button class="btn main wide">${isNew ? t('建立帳號並開始備份', 'Create account and start backup') : t('登入', 'Sign in')}</button></form>
     ${isNew ? '' : `<button class="btn wide" style="margin-top:10px" data-act="cloudreset">${t('忘記密碼', 'Forgot password')}</button>`}
     ${cloud.s ? `<button class="btn wide" style="margin-top:10px" data-act="cloudleave">${t('登出', 'Sign out')}</button>` : ''}
@@ -831,6 +833,7 @@ const actions = {
   set: b => { const k = b.dataset.k, v = b.dataset.v; prefs[k] = v; savePrefs(); show(true); if (k === 'pass') schedule(); if (k === 'scene') { scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(passBy, 500); } $(`[data-k="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); },
   havecloud: () => { cloudMode = 'in'; go('#/cloud'); },
   cloudmode: b => { cloudMail = $('#enter').email.value; cloudMode = b.dataset.v; show(true); },
+  showpw: b => { const on = b.getAttribute('aria-pressed') !== 'true'; press(b, on); b.textContent = on ? t('隱藏密碼', 'Hide password') : t('顯示密碼', 'Show password'); for (const k of ['pw', 'pw2']) if ($('#enter')[k]) $('#enter')[k].type = on ? 'text' : 'password'; },
   cloudsync: () => cloud.sync(),
   cloudleave: async () => { if (await ask(t('登出後會停止備份。這台手機和雲端的資料都會留著。', 'Backup stops when you sign out. Your data stays on this phone and in the cloud.'), t('登出', 'Sign out'), undefined, false)) { cloud.leave(); cloudMode = 'in'; show(); } },
   cloudverify: async () => { try { await cloud.auth('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: await cloud.fresh() }); toast(t('已寄出，也看看垃圾信件匣', 'Sent. Check the spam folder too')); } catch (e) { toast(cloudErr(e.message)); } },
@@ -859,7 +862,9 @@ $('#app').addEventListener('keydown', e => {
 });
 /** Sign in, create account, or delete account. The password is sent to Firebase and never stored. */
 async function cloudForm(f) {
-  const btn = $('button', f), err = $('.err', f), pw = f.pw.value; err.textContent = ''; btn.disabled = true;
+  const btn = $('button:not([type=button])', f), err = $('.err', f), pw = f.pw.value; err.textContent = '';
+  if (f.pw2 && f.pw2.value !== pw) { err.textContent = t('兩次輸入的密碼不一樣，請再確認。', 'The two passwords don’t match. Please check them.'); f.pw2.focus(); return; }
+  btn.disabled = true;
   try {
     if (f.id === 'erase') { await cloud.erase(pw); show(); toast(t('雲端帳號已刪除', 'Cloud account deleted')); }
     else if (await cloud.enter(cloudMode === 'new' && !cloud.s, f.email.value.trim(), pw)) { cloud.state = 'busy'; if (here === '#/cloud') show(); await cloud.sync(); if (here === '#/cloud') show(true); }
