@@ -16,7 +16,7 @@
   MEMORY LOG: one file, no build step, no server. Edit it in the GitHub web editor.
   Data lives in this browser: localStorage "ml-data" (people and logs), "ml-prefs" (settings), "ml-draft" (unfinished form),
   and IndexedDB "ml-safe" (one automatic copy per day, last 7 days).
-  Cloud backup is off until CLOUD (section 1) is filled in. It uses Firebase over plain web requests, no library.
+  Cloud backup is on while CLOUD (section 1) is filled in. It uses Firebase over plain web requests, no library.
   Firestore → Rules must contain exactly this, or people could read each other's notes:
 
     rules_version = '2';
@@ -243,7 +243,7 @@ const SCENES = {
 };
 /* Cloud backup. From Firebase → Project settings → Your apps. Both are public identifiers, not passwords: the Rules above protect the data.
    Leave empty to turn cloud backup off. Use a project of its own, never the Crew_log one. */
-const CLOUD = { apiKey: '', projectId: '' };
+const CLOUD = { apiKey: 'AIzaSyCCmOssiqQHnM_Y7Ivk6JSMpkzDXE-CltU', projectId: 'memory-log-f5db5' };
 const AMOUNT = { off: 0, light: 14, medium: 28, heavy: 50 };    // things falling
 const PASS_EVERY = [25, 55];                                    // seconds between passers-by
 const TRASH_DAYS = 30, SAFE_DAYS = 7;
