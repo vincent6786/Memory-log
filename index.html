@@ -115,6 +115,10 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .chip { min-height: 42px; padding: 6px 14px; border-radius: 21px; background: var(--card); border: 1px solid var(--line); font-size: 15px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; flex: none; }
 .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .chip[aria-pressed="true"] .st { color: inherit; }
+.icons { gap: 6px; padding: 8px 16px; }
+.icons button { flex: none; padding: 4px; border-radius: 19px; border: 3px solid transparent; } .icons button[aria-pressed="true"] { border-color: var(--accent); }
+.icons img { display: block; border-radius: 13.5px; }
+.note .icons { margin: 0 -14px; padding: 8px 14px; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--sub); overflow-wrap: anywhere; }
 .field { display: block; margin-bottom: 18px; }
 .field > span, .label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
@@ -241,6 +245,8 @@ const SCENES = {
   autumn:    { zh: '秋天', en: 'Autumn',        fall: 'leaf',  trees: 'maple',   pass: ['geese', 'train', 'balloon', 'paper'], when: m => m >= 9 && m <= 11 },
   winter:    { zh: '冬天', en: 'Winter',        fall: 'snow',  trees: 'pine',    pass: ['train', 'plane', 'balloon', 'paper'], when: () => true }
 };
+/* Home Screen icons. The first is /apple-touch-icon.png; the others are /icons/{id}.png (180 x 180, no rounded corners: iPhones round them). */
+const ICONS = [['paper','紙飛機','Paper plane'], ['jar','回憶罐','Memory jar'], ['whale','鯨魚','Whale'], ['photos','照片','Photos'], ['chat','聊天','Chat'], ['moon','月光小屋','Moonlit house'], ['globe','水晶球','Globe'], ['friends','朋友','Friends'], ['notebook','筆記本','Notebook']];
 /* Cloud backup. From Firebase → Project settings → Your apps. Both are public identifiers, not passwords: the Rules above protect the data.
    Leave empty to turn cloud backup off. Use a project of its own, never the Crew_log one. */
 const CLOUD = { apiKey: 'AIzaSyCCmOssiqQHnM_Y7Ivk6JSMpkzDXE-CltU', projectId: 'memory-log-f5db5' };
@@ -302,9 +308,10 @@ function use(d) { data = d; people = d.people.filter(p => !p.gone); const ids = 
 const stored = readKey('ml-data');
 use(clean.all(stored));
 const oldPrefs = readKey('ml-prefs') || {};
-let prefs = { lang: /^zh/i.test(navigator.language) ? 'zh' : 'en', theme: 'auto', scene: 'auto', snow: 'medium', pass: 'on', sort: 'recent', changes: 0, backed: 0, opened: '', ...oldPrefs };
+let prefs = { lang: /^zh/i.test(navigator.language) ? 'zh' : 'en', theme: 'auto', scene: 'auto', snow: 'medium', pass: 'on', sort: 'recent', icon: 'paper', changes: 0, backed: 0, opened: '', ...oldPrefs };
 if (prefs.pass !== 'off') prefs.pass = 'on';
 if (prefs.scene !== 'auto' && !SCENES[prefs.scene]) prefs.scene = 'auto';
+if (!ICONS.some(x => x[0] === prefs.icon)) prefs.icon = 'paper';
 function savePrefs() { try { localStorage.setItem('ml-prefs', JSON.stringify(prefs)); } catch {} }
 /** Saves new data. Returns false (and keeps the old data) if the browser refuses. synced = it came from the cloud, so it isn't a new change. */
 function commit(next, synced) {
@@ -620,7 +627,11 @@ const text = (k, label, v, ph = '', max = 200) => `<label class="field"><span>${
 const area = (k, label, v, ph = '') => `<label class="field"><span>${label}</span><textarea data-f="${k}" placeholder="${h(ph)}" maxlength="5000">${h(v)}</textarea></label>`;
 const setRow = (k, label, opts, hint = '') => `<div class="field" role="group" aria-label="${h(label)}"><span class="label">${label}</span><div class="chips">${opts.map(o => `<button class="chip" data-act="set" data-k="${k}" data-v="${o[0]}" aria-pressed="${prefs[k] === o[0]}">${o[1]}</button>`).join('')}</div>${hint ? `<p class="sub" style="margin-top:6px">${hint}</p>` : ''}</div>`;
 const saveBtn = () => `<button class="btn main slim">${t('儲存', 'Save')}</button>`;
-const iosInstall = () => navigator.standalone === false ? `<div class="note">${t('先加入主畫面再開始：點 Safari 的「分享」→「加入主畫面」，再從主畫面打開。兩邊的資料是分開的。', 'Before you start: in Safari tap Share → Add to Home Screen, then open it from there. The two keep separate data.')}</div>` : '';
+const iconSrc = id => id === ICONS[0][0] ? '/apple-touch-icon.png' : `/icons/${id}.png`;
+/** Points the page at the chosen icon. The phone copies it when the app is added to the Home Screen, not later. */
+function paintIcon() { for (const rel of ['icon', 'apple-touch-icon']) { const old = $(`link[rel="${rel}"]`), l = document.createElement('link'); l.rel = rel; l.href = iconSrc(prefs.icon); old ? old.replaceWith(l) : document.head.append(l); } }
+const iconPicker = () => `<div class="chips scroll icons" role="group" aria-label="${t('主畫面圖示', 'Home Screen icon')}">${ICONS.map(x => `<button type="button" data-act="set" data-k="icon" data-v="${x[0]}" aria-pressed="${prefs.icon === x[0]}" aria-label="${t(x[1], x[2])}"><img src="${iconSrc(x[0])}" alt="" width="60" height="60"></button>`).join('')}</div>`;
+const iosInstall = () => navigator.standalone === false ? `<div class="note"><b>${t('選一個圖示', 'Choose an icon')}</b>${iconPicker()}${t('先加入主畫面再開始：點 Safari 的「分享」→「加入主畫面」，再從主畫面打開。兩邊的資料是分開的。', 'Before you start: in Safari tap Share → Add to Home Screen, then open it from there. The two keep separate data.')}</div>` : '';
 /** An unfinished form from last time (app was closed or crashed), if it still makes sense. */
 const savedDraft = () => { const d = readKey('ml-draft'); return d && typeof d.hash === 'string' && d.draft && Array.isArray(d.draft.type === 'log' ? d.draft.who : d.draft.tags) ? d : null; };
 const resume = fresh => { const d = savedDraft(); if (d?.hash === location.hash && d.draft.type === fresh.type) { dirty = true; return { ...fresh, ...d.draft }; } return fresh; };
@@ -688,6 +699,7 @@ const screens = {
     + setRow('snow', t('飄落的雪和花', 'Falling snow and petals'), [['off', t('關閉', 'Off')], ['light', t('少', 'Light')], ['medium', t('中', 'Medium')], ['heavy', t('多', 'Heavy')]], calm.matches ? t('手機開了「減少動態效果」，動畫已暫停。', 'Your phone’s Reduce Motion setting is on, so animations are paused.') : '')
     + setRow('pass', t('自動有東西經過', 'Things pass by on their own'), [['on', t('開', 'On')], ['off', t('關', 'Off')]])
     + setRow('theme', t('外觀', 'Appearance'), [['auto', t('跟著手機', 'Match phone')], ['light', t('白天', 'Day')], ['dark', t('夜晚', 'Night')]])
+    + (navigator.standalone === false ? '' : `<div class="field"><span class="label">${t('主畫面圖示', 'Home Screen icon')}</span>${navigator.standalone ? '' : iconPicker()}<p class="sub" style="margin-top:6px">${navigator.standalone ? t('已經加到主畫面的圖示不會自己變。要換的話：先確認雲端備份是最新的，再用 Safari 打開網頁、選圖示、重新加入主畫面，然後登入。', 'An icon already on your Home Screen won’t change by itself. To swap it: check that cloud backup is up to date, open the web page in Safari, choose an icon there, add it to the Home Screen again, then sign in.') : t('加入主畫面時會用這個圖示。', 'Used when you add the app to a Home Screen.')}</p></div>`)
     + setRow('lang', '語言 Language', [['zh', '中文'], ['en', 'English']])
     + (people.length ? `<button class="btn danger wide" data-act="wipe">${t('刪除所有資料', 'Delete everything')}</button>` : ''); },
   trash() {
@@ -830,7 +842,7 @@ const actions = {
   addtag: () => { const el = $('#newtag'), v = el.value.trim().replace(/^#+/, ''); if (!v) return; if (!draft.tags.includes(v)) draft.tags.push(v); el.value = ''; touch(); $('#tags').innerHTML = tagChips(); },
   who: b => { const v = b.dataset.v, on = !draft.who.includes(v); draft.who = on ? [...draft.who, v] : draft.who.filter(x => x !== v); touch(); if (on && draft.q) { draft.q = $('#whoq').value = ''; $('#who').innerHTML = pickList(); } else press(b, on); },
   fresh: () => { const p = clean.person({ id: newId(), nick: draft.q.trim(), group: 'work', made: Date.now(), edited: Date.now() }); if (!p) return; draft.fresh.push(p); draft.who.push(p.id); draft.q = $('#whoq').value = ''; touch(); $('#who').innerHTML = pickList(); },
-  set: b => { const k = b.dataset.k, v = b.dataset.v; prefs[k] = v; savePrefs(); show(true); if (k === 'pass') schedule(); if (k === 'scene') { scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(passBy, 500); } $(`[data-k="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); },
+  set: b => { const k = b.dataset.k, v = b.dataset.v; prefs[k] = v; savePrefs(); if (k === 'icon') paintIcon(); const strip = k === 'icon' && b.parentElement.scrollLeft; show(true); if (strip) $('.icons').scrollLeft = strip; if (k === 'pass') schedule(); if (k === 'scene') { scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(passBy, 500); } $(`[data-k="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); },
   havecloud: () => { cloudMode = 'in'; go('#/cloud'); },
   cloudmode: b => { cloudMail = $('#enter').email.value; cloudMode = b.dataset.v; show(true); },
   showpw: b => { const on = b.getAttribute('aria-pressed') !== 'true'; press(b, on); b.textContent = on ? t('隱藏密碼', 'Hide password') : t('顯示密碼', 'Show password'); for (const k of ['pw', 'pw2']) if ($('#enter')[k]) $('#enter')[k].type = on ? 'text' : 'password'; },
@@ -907,7 +919,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ═══ 11. START ═══ */
-history.replaceState({ d: depth = history.state?.d || 0 }, '', location.hash || '#/'); show(); schedule(2500);
+history.replaceState({ d: depth = history.state?.d || 0 }, '', location.hash || '#/'); show(); schedule(2500); paintIcon();
 if (prefs.opened !== isoDay()) {   // the globe shows once a day; other times the app opens straight away
   prefs.opened = isoDay(); savePrefs();
   const s = document.createElement('button'); s.id = 'splash'; s.setAttribute('aria-label', 'Memory Log'); s.innerHTML = GLOBE(sceneNow()) + '<b>Memory Log</b>'; document.body.append(s);
