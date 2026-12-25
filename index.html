@@ -16,6 +16,22 @@
   MEMORY LOG: one file, no build step, no server. Edit it in the GitHub web editor.
   Data lives in this browser: localStorage "ml-data" (people and logs), "ml-prefs" (settings), "ml-draft" (unfinished form),
   and IndexedDB "ml-safe" (one automatic copy per day, last 7 days).
+  Cloud backup is off until CLOUD (section 1) is filled in. It uses Firebase over plain web requests, no library.
+  Firestore → Rules must contain exactly this, or people could read each other's notes:
+
+    rules_version = '2';
+    service cloud.firestore {
+      match /databases/{db}/documents {
+        match /users/{uid}/items/{item} {
+          allow read, delete: if request.auth != null && request.auth.uid == uid;
+          allow create, update: if request.auth != null && request.auth.uid == uid
+            && request.resource.data.keys().hasOnly(['json', 'edited', 'at'])
+            && request.resource.data.json is string && request.resource.data.json.size() < 40000
+            && request.resource.data.edited is int && request.resource.data.at == request.time;
+        }
+      }
+    }
+
   Quick edits: search for  PRESET_TAGS  GROUPS  KINDS  STATUS  (lists),  SCENES  (seasons)  or  "1. Colours".
 -->
 <style>
@@ -77,6 +93,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .btn.main { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .btn.danger { color: var(--danger); }
 .btn.wide { width: 100%; }
+.btn:disabled { opacity: .55; }
 .btn.slim { min-height: 44px; padding: 8px 16px; flex: none; }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .btns .btn { flex: 1 1 130px; }
@@ -101,7 +118,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--sub); overflow-wrap: anywhere; }
 .field { display: block; margin-bottom: 18px; }
 .field > span, .label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-input[type=text], input[type=search], input[type=date], select, textarea { width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 16px; -webkit-appearance: none; appearance: none; }
+input[type=text], input[type=search], input[type=date], input[type=email], input[type=password], select, textarea { width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 16px; -webkit-appearance: none; appearance: none; }
 select { padding-right: 38px; background-image: linear-gradient(45deg, transparent 50%, var(--sub) 50%), linear-gradient(-45deg, transparent 50%, var(--sub) 50%); background-size: 6px 6px; background-position: right 20px center, right 14px center; background-repeat: no-repeat; }
 textarea { min-height: 120px; resize: vertical; display: block; }
 ::placeholder { color: var(--sub); opacity: 1; }
@@ -224,6 +241,9 @@ const SCENES = {
   autumn:    { zh: '秋天', en: 'Autumn',        fall: 'leaf',  trees: 'maple',   pass: ['geese', 'train', 'balloon', 'paper'], when: m => m >= 9 && m <= 11 },
   winter:    { zh: '冬天', en: 'Winter',        fall: 'snow',  trees: 'pine',    pass: ['train', 'plane', 'balloon', 'paper'], when: () => true }
 };
+/* Cloud backup. From Firebase → Project settings → Your apps. Both are public identifiers, not passwords: the Rules above protect the data.
+   Leave empty to turn cloud backup off. Use a project of its own, never the Crew_log one. */
+const CLOUD = { apiKey: '', projectId: '' };
 const AMOUNT = { off: 0, light: 14, medium: 28, heavy: 50 };    // things falling
 const PASS_EVERY = [25, 55];                                    // seconds between passers-by
 const TRASH_DAYS = 30, SAFE_DAYS = 7;
@@ -251,19 +271,19 @@ const darkMq = matchMedia('(prefers-color-scheme: dark)');
 const clean = {   // everything loaded or imported goes through here
   text: (v, max = 5000) => typeof v === 'string' ? v.slice(0, max) : '',
   pick: (list, v, d) => list.some(a => a[0] === v) ? v : d,
-  time: v => Number.isFinite(v) ? v : 0,
+  time: v => v > 0 && v < 8e15 ? Math.floor(v) : 0,
   person(p) {
     if (!p || typeof p.id !== 'string' || !p.id) return null;
     const c = { id: p.id.slice(0, 60), name: clean.text(p.name, 80), nick: clean.text(p.nick, 80), group: clean.pick(GROUPS, p.group, 'other'),
       status: clean.pick(STATUS, p.status, ''), where: clean.text(p.where, 200), met: clean.text(p.met, 300), likes: clean.text(p.likes, 500),
       bday: /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(p.bday) ? p.bday : '', notes: clean.text(p.notes),
-      tags: Array.isArray(p.tags) ? [...new Set(p.tags.filter(x => typeof x === 'string' && x).map(x => x.slice(0, 30)))] : [],
+      tags: Array.isArray(p.tags) ? [...new Set(p.tags.filter(x => typeof x === 'string' && x).map(x => x.slice(0, 30)))].slice(0, 60) : [],
       made: clean.time(p.made), edited: clean.time(p.edited), gone: clean.time(p.gone) };
     return c.name || c.nick ? c : null;
   },
   log(l) {
     if (!l || typeof l.id !== 'string' || !l.id || !/^\d{4}-\d\d-\d\d$/.test(l.date) || !Array.isArray(l.who)) return null;
-    return { id: l.id.slice(0, 60), date: l.date, who: [...new Set(l.who.filter(x => typeof x === 'string'))], kind: clean.pick(KINDS, l.kind, 'other'),
+    return { id: l.id.slice(0, 60), date: l.date, who: [...new Set(l.who.filter(x => typeof x === 'string'))].slice(0, 300), kind: clean.pick(KINDS, l.kind, 'other'),
       place: clean.text(l.place, 200), note: clean.text(l.note), made: clean.time(l.made), edited: clean.time(l.edited), gone: clean.time(l.gone) };
   },
   all(d) {
@@ -286,17 +306,24 @@ let prefs = { lang: /^zh/i.test(navigator.language) ? 'zh' : 'en', theme: 'auto'
 if (prefs.pass !== 'off') prefs.pass = 'on';
 if (prefs.scene !== 'auto' && !SCENES[prefs.scene]) prefs.scene = 'auto';
 function savePrefs() { try { localStorage.setItem('ml-prefs', JSON.stringify(prefs)); } catch {} }
-/** Saves new data. Returns false (and keeps the old data) if the browser refuses. */
-function commit(next) {
+/** Saves new data. Returns false (and keeps the old data) if the browser refuses. synced = it came from the cloud, so it isn't a new change. */
+function commit(next, synced) {
   try { localStorage.setItem('ml-data', JSON.stringify(next)); }
   catch { toast(t('存不進去：瀏覽器空間已滿或被封鎖', 'Not saved: browser storage is full or blocked')); return false; }
-  use(next); prefs.changes++; prefs.backed ||= Date.now(); savePrefs();
+  use(next); if (!synced) { prefs.changes++; prefs.backed ||= Date.now(); savePrefs(); cloud.soon(); }
   navigator.storage?.persist?.().catch(() => {});
   clearTimeout(safe.timer); safe.timer = setTimeout(() => safe.save(), 800);
   return true;
 }
 /** Marks items as deleted (at = time) or restores them (at = 0). */
 const setGone = (kind, ids, at) => commit({ ...data, [kind]: data[kind].map(x => ids.includes(x.id) ? { ...x, gone: at, edited: Date.now() } : x) });
+/** Goes back to an earlier state as a new change, so other phones and the cloud follow instead of undoing it. */
+function revert(to) {
+  const now = Date.now(), same = (a, b) => JSON.stringify({ ...a, edited: 0 }) === JSON.stringify({ ...b, edited: 0 });
+  const side = k => { const cur = new Map(data[k].map(x => [x.id, x])), ids = new Set(to[k].map(x => x.id)); return [...to[k].map(x => cur.has(x.id) && same(cur.get(x.id), x) ? cur.get(x.id) : { ...x, edited: now }), ...data[k].filter(x => !ids.has(x.id)).map(x => x.gone ? x : { ...x, gone: now, edited: now })]; };
+  return commit({ people: side('people'), logs: side('logs') });
+}
+const merge = (mine, theirs) => { const m = new Map(mine.map(x => [x.id, x])); for (const x of theirs) if (!m.has(x.id) || x.edited > m.get(x.id).edited) m.set(x.id, x); return [...m.values()]; };
 /* Safety copies: one per day in IndexedDB. Helps against mistakes and damaged data, not against a lost phone. */
 const safe = {
   timer: 0,
@@ -334,6 +361,99 @@ function daysToBday(b) {
   const n = Date.UTC(y, m - 1, d) / 864e5 - today;
   return n < 0 ? Date.UTC(y + 1, m - 1, d) / 864e5 - today : n;
 }
+
+/* ═══ 3b. CLOUD BACKUP (optional) ═══
+   The phone stays the main copy and works offline. Each person or log is one small document: users/{account}/items/{key}.
+   Sync = fetch what changed since last time, keep the newer copy of each item, then send what is newer here.
+   Nothing is ever removed because it is missing on the phone; only "Remove for good" sends an empty marker (bury). */
+const cloud = {
+  on: !!(CLOUD.apiKey && CLOUD.projectId), s: null, busy: null, next: null, timer: 0, state: '', token: '', until: 0,
+  load() { const c = readKey('ml-cloud'); cloud.s = c && c.uid && c.refresh ? { known: {}, bury: {}, since: '', email: '', sure: false, last: 0, ...c } : null; },
+  save() { try { cloud.s ? localStorage.setItem('ml-cloud', JSON.stringify(cloud.s)) : localStorage.removeItem('ml-cloud'); } catch {} },
+  key: (kind, x) => kind + '_' + encodeURIComponent(x.id),
+  bury(keys) { if (!cloud.s) return; for (const k of keys) cloud.s.bury[k] = Date.now(); cloud.save(); cloud.soon(); },
+  soon() { if (!cloud.s) return; clearTimeout(cloud.timer); cloud.timer = setTimeout(cloud.sync, 2500); },
+  async call(url, body, token) {
+    let res; try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) }, body: JSON.stringify(body), signal: AbortSignal.timeout?.(25000) }); } catch { throw new Error('OFFLINE'); }
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = (Array.isArray(out) ? out[0] : out)?.error; throw new Error(/^[A-Z_]{4,}/.exec(e?.message)?.[0] || e?.status || String(res.status)); }
+    return out;
+  },
+  auth: (what, body) => cloud.call(`https://identitytoolkit.googleapis.com/v1/accounts:${what}?key=${encodeURIComponent(CLOUD.apiKey)}`, body),
+  root: () => `projects/${CLOUD.projectId}/databases/(default)/documents`,
+  db: (path, body, token) => cloud.call(`https://firestore.googleapis.com/v1/${cloud.root()}${path}`, body, token),
+  async fresh() {   // a login token that is valid now
+    if (cloud.token && Date.now() < cloud.until) return cloud.token;
+    try {
+      const r = await cloud.call(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(CLOUD.apiKey)}`, { grant_type: 'refresh_token', refresh_token: cloud.s.refresh });
+      cloud.token = r.id_token; cloud.until = Date.now() + (r.expires_in - 120) * 1000; cloud.s.refresh = r.refresh_token; cloud.save(); return cloud.token;
+    } catch (e) { throw /TOKEN|USER_/.test(e.message) ? new Error('LOGIN') : e; }
+  },
+  /** Runs one sync. If one is already running, another follows it, so a change made meanwhile isn't missed. */
+  sync() { if (cloud.busy) return cloud.next ||= cloud.busy.then(() => { cloud.next = null; return cloud.sync(); }); return cloud.busy = (navigator.locks ? navigator.locks.request('ml-sync', cloud.work) : cloud.work()).finally(() => { cloud.busy = null; }); },
+  async work() {
+    clearTimeout(cloud.timer); const mine = cloud.s; cloud.load(); if (mine && cloud.s?.uid === mine.uid) cloud.s.bury = { ...cloud.s.bury, ...mine.bury }; if (!cloud.on || !cloud.s) return;
+    const me = cloud.s; cloud.say('busy');
+    try {
+      const token = await cloud.fresh(), parent = `/users/${me.uid}`, got = { p: [], l: [] }, dead = {};
+      // 1. fetch (2 minutes of overlap, in case two phones saved at the same moment)
+      const from = me.since ? new Date(Date.parse(me.since) - 120000).toISOString() : '1970-01-01T00:00:00Z'; let start = null, newest = me.since;
+      for (;;) {
+        const rows = (await cloud.db(`${parent}:runQuery`, { structuredQuery: { from: [{ collectionId: 'items' }], where: { fieldFilter: { field: { fieldPath: 'at' }, op: 'GREATER_THAN_OR_EQUAL', value: { timestampValue: from } } },
+          orderBy: [{ field: { fieldPath: 'at' } }, { field: { fieldPath: '__name__' } }], limit: 300, ...(start && { startAt: { values: start, before: false } }) } }, token)).filter(r => r.document);
+        for (const { document: d } of rows) {
+          const k = d.name.split('/').pop(), edited = +d.fields.edited.integerValue; newest = d.fields.at.timestampValue; me.known[k] = edited;
+          if (!d.fields.json.stringValue) { dead[k] = edited; continue; }
+          let x; try { x = clean[k[0] === 'p' ? 'person' : 'log'](JSON.parse(d.fields.json.stringValue)); } catch {} if (x) got[k[0]]?.push(x);
+        }
+        if (rows.length < 300) break;
+        const last = rows.at(-1).document; start = [{ timestampValue: last.fields.at.timestampValue }, { referenceValue: last.name }];
+      }
+      // 2. combine with the phone's copy
+      const live = (list, kind) => list.filter(x => { const k = cloud.key(kind, x); return !(dead[k] >= x.edited) && !(me.bury[k] >= x.edited); }), before = JSON.stringify(data);
+      const next = clean.all({ people: live(merge(data.people, got.p), 'p'), logs: live(merge(data.logs, got.l), 'l') });
+      if (JSON.stringify(next) !== before) { if (!commit(next, true)) throw new Error('FULL'); if (!draft && !$('dialog[open]') && !$('#app').contains(document.activeElement?.closest('input,textarea'))) show(true); }
+      me.since = newest;
+      // 3. send what is newer here: people first, so a log never arrives before its people
+      const sent = data, items = [...data.people.map(x => ['p', x]), ...data.logs.map(x => ['l', x])].map(([kind, x]) => [cloud.key(kind, x), x.edited, JSON.stringify(x)]).filter(([k, e]) => !(me.known[k] >= e));
+      items.push(...Object.entries(me.bury).filter(([k, e]) => !(me.known[k] > e)).map(([k, e]) => [k, e, '']));
+      for (let i = 0; i < items.length; i += 200) {
+        const part = items.slice(i, i + 200);
+        await cloud.db(':commit', { writes: part.map(([k, e, json]) => ({ update: { name: `${cloud.root()}${parent}/items/${k}`, fields: { json: { stringValue: json }, edited: { integerValue: String(Math.round(e)) } } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] })) }, token);
+        for (const [k, e] of part) me.known[k] = e;
+      }
+      const later = readKey('ml-cloud')?.bury || {}; me.bury = Object.fromEntries(Object.entries({ ...later, ...me.bury }).filter(([k, e]) => !(me.known[k] >= e)));
+      if (!me.sure) me.sure = !!(await cloud.auth('lookup', { idToken: token })).users?.[0]?.emailVerified;
+      if (cloud.s !== me) return;   // signed out meanwhile
+      me.last = Date.now(); if (data === sent) { prefs.changes = 0; savePrefs(); } cloud.save(); cloud.say('ok');
+    } catch (e) { if (cloud.s === me) { cloud.save(); cloud.say(e.message); } }
+  },
+  say(state) { cloud.state = state; const el = $('#cloudstate'); if (el) el.innerHTML = cloudLine(); if (state === 'LOGIN' && here === '#/' && !draft) show(true); },
+  /** Creates an account or signs in, then starts syncing. Throws an Error with Firebase's code. */
+  async enter(isNew, email, password) {
+    const r = await cloud.auth(isNew ? 'signUp' : 'signInWithPassword', { email, password, returnSecureToken: true });
+    if (isNew) cloud.auth('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: r.idToken }).catch(() => {});
+    if (data.people.length && prefs.account !== r.localId && !isNew && !await ask(t(`這台手機上有 ${people.length} 個人的資料，會合併到 ${email} 的帳號。要繼續嗎？`, `This phone already has ${people.length} people. They will be combined with the account ${email}. Continue?`), t('合併', 'Combine'), undefined, false)) return false;
+    cloud.token = r.idToken; cloud.until = Date.now() + (r.expiresIn - 120) * 1000;
+    cloud.s = { uid: r.localId, email: r.email || email, refresh: r.refreshToken, known: {}, bury: {}, since: '', sure: false, last: 0 }; prefs.account = r.localId; savePrefs(); cloud.save();
+    return true;
+  },
+  leave() { clearTimeout(cloud.timer); cloud.s = null; cloud.token = ''; cloud.state = ''; cloud.save(); },
+  /** Deletes everything in the cloud, then the account. The phone keeps its copy. */
+  async erase(password) {
+    const r = await cloud.auth('signInWithPassword', { email: cloud.s.email, password, returnSecureToken: true });
+    if (cloud.busy) await cloud.busy;
+    for (;;) {
+      const rows = (await cloud.db(`/users/${r.localId}:runQuery`, { structuredQuery: { from: [{ collectionId: 'items' }], select: { fields: [{ fieldPath: '__name__' }] }, limit: 300 } }, r.idToken)).filter(x => x.document);
+      if (!rows.length) break;
+      await cloud.db(':commit', { writes: rows.map(x => ({ delete: x.document.name })) }, r.idToken);
+    }
+    await cloud.auth('delete', { idToken: r.idToken }); cloud.leave(); prefs.account = ''; savePrefs();
+  }
+};
+cloud.load();
+/* Trash older than TRASH_DAYS was dropped when loading; empty its cloud copy too. "edited + 1" lets a restore made on another phone win. */
+if (cloud.s) for (const [kind, list] of [['p', stored?.people], ['l', stored?.logs]]) for (const x of Array.isArray(list) ? list : []) if (x?.gone && Date.now() - x.gone >= TRASH_DAYS * 864e5) cloud.s.bury[cloud.key(kind, x)] ||= x.edited + 1;
 
 /* ═══ 4. PICTURES ═══ */
 const line = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -509,9 +629,9 @@ const screens = {
   home() {
     const add = `<button class="icon" data-go="#/new" aria-label="${t('新增朋友', 'Add a person')}">${I.add}</button>`, cake = bdayToday();
     const head = tabHead('Memory Log', cake.length ? h(t(`今天是${cake.map(callName).join('、')}的生日`, `It’s ${cake.map(callName).join(', ')}’s birthday`)) : h(showDate(new Date(), { month: 'long', day: 'numeric', weekday: 'long' })), people.length ? add : '');
-    const d = savedDraft(), unfinished = d ? `<div class="note">${t('上次有一筆還沒寫完。', 'You have something unfinished from last time.')}<div class="btns"><button class="btn" data-act="dropdraft">${t('不要了', 'Discard')}</button><button class="btn main" data-go="${h(d.hash)}">${t('繼續寫', 'Continue')}</button></div></div>` : '';
-    if (!people.length) return head + iosInstall() + unfinished + `<div class="empty">${GLOBE(sceneNow())}<p>${t('把身邊的人，和一起發生的小事留下來。', 'Keep the people around you, and the small things you did together.')}</p><button class="btn main" data-go="#/new">${t('新增第一個人', 'Add your first person')}</button></div>`;
-    const late = prefs.changes && (prefs.changes >= 15 || Date.now() - prefs.backed > 30 * 864e5);
+    const d = savedDraft(), unfinished = (cloud.s && cloud.state === 'LOGIN' ? `<div class="note">${t('雲端備份暫停了，請重新登入。', 'Cloud backup is paused. Please sign in again.')}<div class="btns"><button class="btn" data-go="#/cloud">${t('重新登入', 'Sign in')}</button></div></div>` : '') + (d ? `<div class="note">${t('上次有一筆還沒寫完。', 'You have something unfinished from last time.')}<div class="btns"><button class="btn" data-act="dropdraft">${t('不要了', 'Discard')}</button><button class="btn main" data-go="${h(d.hash)}">${t('繼續寫', 'Continue')}</button></div></div>` : '');
+    if (!people.length) return head + iosInstall() + unfinished + `<div class="empty">${GLOBE(sceneNow())}<p>${t('把身邊的人，和一起發生的小事留下來。', 'Keep the people around you, and the small things you did together.')}</p><button class="btn main" data-go="#/new">${t('新增第一個人', 'Add your first person')}</button>${cloud.on && !cloud.s ? `<br><button class="btn" style="margin-top:10px" data-act="havecloud">${t('我有帳號，把資料找回來', 'I have an account: bring my data back')}</button>` : ''}</div>`;
+    const late = !cloud.s && prefs.changes && (prefs.changes >= 15 || Date.now() - prefs.backed > 30 * 864e5);
     const groups = GROUPS.filter(g => people.some(p => p.group === g[0])); if (view.group && !groups.some(g => g[0] === view.group)) view.group = '';
     if (view.tag && !people.some(p => p.tags.includes(view.tag))) view.tag = '';
     return head + unfinished + nudges()
@@ -560,8 +680,8 @@ const screens = {
   },
   logs: () => tabHead(t('回憶', 'Moments'), t(`${logs.length} 筆`, `${logs.length} saved`)) + (logs.length ? `<input type="search" id="logq" value="${h(view.logq)}" placeholder="${t('搜尋人、地點、內容', 'Search people, places, notes')}" aria-label="${t('搜尋回憶', 'Search moments')}"><div id="loglist">${logList()}</div>`
     : `<div class="empty"><p>${t('還沒有回憶。見面、吃飯、聊天，都可以記一筆。', 'No moments yet. A chat, a meal, a favour: anything counts.')}</p><button class="btn main" data-go="#/log">${t('記第一筆', 'Log the first one')}</button></div>`),
-  settings: () => { const gone = trashed(); return tabHead(t('設定', 'Settings'), t('資料只在這台手機', 'Your data stays on this phone'))
-    + iosInstall() + `<h2 style="margin-top:0">${t('保護你的回憶', 'Protect your memories')}</h2><div class="card"><p>${t(`${people.length} 個人，${logs.length} 筆回憶`, `${people.length} people, ${logs.length} moments`)}</p><p class="sub" style="margin:4px 0 12px">${prefs.exported ? t('上次備份：', 'Last backup: ') + h(ago(isoDay(new Date(prefs.exported)))) : t('還沒有備份過。手機遺失或清除瀏覽器資料時，只有備份檔救得回來。', 'Never backed up. If the phone is lost or browser data is cleared, only a backup file can bring this back.')}</p>
+  settings: () => { const gone = trashed(); return tabHead(t('設定', 'Settings'), cloud.s ? t('有雲端備份', 'Backed up to the cloud') : t('資料只在這台手機', 'Your data stays on this phone'))
+    + iosInstall() + `<h2 style="margin-top:0">${t('保護你的回憶', 'Protect your memories')}</h2>${cloud.on ? `<button class="card person" data-go="#/cloud"><span class="pic" aria-hidden="true">☁️</span><span class="body"><span class="name">${t('雲端備份', 'Cloud backup')}</span><span class="sub block" id="cloudstate">${cloudLine()}</span></span></button>` : ''}<div class="card"><p>${t(`${people.length} 個人，${logs.length} 筆回憶`, `${people.length} people, ${logs.length} moments`)}</p><p class="sub" style="margin:4px 0 12px">${prefs.exported ? t('上次備份：', 'Last backup: ') + h(ago(isoDay(new Date(prefs.exported)))) : cloud.s ? t('備份檔是額外的保險，可以自己留一份。', 'A file is an extra copy to keep yourself.') : t('還沒有備份過。手機遺失或清除瀏覽器資料時，只有備份檔救得回來。', 'Never backed up. If the phone is lost or browser data is cleared, only a backup file can bring this back.')}</p>
       <div class="btns"><button class="btn main" data-act="export">${t('備份成檔案', 'Back up to a file')}</button><button class="btn" data-act="import">${t('從備份加入', 'Add from a backup')}</button></div></div>
       <div class="btns" style="margin-bottom:20px"><button class="btn" data-go="#/trash">${t('最近刪除', 'Recently deleted')}${gone.length ? `（${gone.length}）` : ''}</button><button class="btn" data-go="#/copies">${t('回到前幾天', 'Go back to an earlier day')}</button></div>`
     + setRow('scene', t('風景', 'Scene'), [['auto', t('跟著日子變', 'Follow the calendar')], ...['spring', 'summer', 'autumn', 'winter', 'christmas', 'newyear', 'lunar', 'moon'].map(k => [k, t(SCENES[k].zh, SCENES[k].en)])], t(`今天是「${SCENES[sceneNow()].zh}」。有人生日那天會撒彩帶。點一下風景，會有東西經過。`, `Showing: ${SCENES[sceneNow()].en}. Confetti falls on birthdays. Tap the view and something passes by.`))
@@ -579,6 +699,32 @@ const screens = {
   copies: () => { safe.days().then(async days => { const el = $('#copies'); if (!el) return; const rows = []; for (const d of days) { const c = await safe.read(d); if (c) rows.push(`<div class="card person"><span class="body"><span class="name">${h(d.endsWith('~') ? showDay(d.slice(0, 10)) + t('（還原之前）', ' (before going back)') : showDay(d))}</span><span class="sub block">${t(`${c.people.filter(p => !p.gone).length} 個人，${c.logs.filter(l => !l.gone).length} 筆回憶`, `${c.people.filter(p => !p.gone).length} people, ${c.logs.filter(l => !l.gone).length} moments`)}</span></span><button class="btn slim" data-act="goto" data-v="${h(d)}">${t('回到這天', 'Go back')}</button></div>`); } el.innerHTML = rows.join('') || `<div class="empty"><p>${t('還沒有副本。存過東西之後就會有。', 'No copies yet. One is made after you save something.')}</p></div>`; });
     return topBar(t('回到前幾天', 'Go back to an earlier day')) + `<p class="sub" style="margin-bottom:14px">${t('有變動的日子會自動留一份副本，保留最近 7 份。副本也在這台手機上，手機遺失時救不回來。', 'A copy is kept for each day you change something, up to 7. Copies are on this phone too, so they don’t help if the phone is lost.')}</p><div id="copies"></div>`; }
 };
+/** One line about the cloud copy, for Settings and the cloud screen. */
+function cloudLine() {
+  const s = cloud.s; if (!s) return t('還沒開啟。開啟後，手機遺失也能找回來。', 'Off. Turn it on and a lost phone no longer means lost memories.');
+  if (cloud.state === 'LOGIN') return `<span class="care">${t('需要重新登入，備份暫停中。', 'Please sign in again. Backup is paused.')}</span>`;
+  const when = s.last ? t('上次備份：', 'Last backed up: ') + new Date(s.last).toLocaleString(t('zh-TW', 'en-GB'), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : t('還沒完成第一次備份。', 'The first backup hasn’t finished yet.');
+  return h({ busy: t('備份中…', 'Backing up…'), OFFLINE: t('現在沒有網路，連上後會自動備份。', 'No connection. It will back up when you’re online. ') + when, ok: when, '': when }[cloud.state] ?? t('這次備份沒成功，會再試。', 'That backup didn’t work; it will try again. ') + when + `（${cloud.state}）`);
+}
+const cloudErr = code => ({ OFFLINE: t('連不上網路，請再試一次。', 'No connection. Please try again.'), EMAIL_EXISTS: t('這個 email 已經有帳號了，請改用登入。', 'That email already has an account. Sign in instead.'), INVALID_EMAIL: t('email 格式不對。', 'That email address doesn’t look right.'),
+  INVALID_LOGIN_CREDENTIALS: t('email 或密碼不對。', 'The email or password is wrong.'), INVALID_PASSWORD: t('email 或密碼不對。', 'The email or password is wrong.'), EMAIL_NOT_FOUND: t('email 或密碼不對。', 'The email or password is wrong.'),
+  TOO_MANY_ATTEMPTS_TRY_LATER: t('試太多次了，請過幾分鐘再試。', 'Too many tries. Wait a few minutes.'), ADMIN_ONLY_OPERATION: t('目前不開放新帳號。', 'New accounts are closed right now.'), USER_DISABLED: t('這個帳號已被停用。', 'This account has been disabled.') }[code] || t('沒有成功，請再試一次。', 'That didn’t work. Please try again.') + `（${code}）`);
+let cloudMode = 'new', cloudMail = '';
+screens.cloud = () => {
+  const head = topBar(t('雲端備份', 'Cloud backup')); if (!cloud.on) return missing();
+  if (cloud.s && cloud.state !== 'LOGIN') return head + `<div class="card"><b class="wrap">${h(cloud.s.email)}</b><p class="sub" id="cloudstate" style="margin:4px 0 12px">${cloudLine()}</p><div class="btns"><button class="btn main" data-act="cloudsync">${t('現在備份', 'Back up now')}</button><button class="btn" data-act="cloudleave">${t('登出', 'Sign out')}</button></div></div>
+    ${cloud.s.sure ? '' : `<div class="note">${t(`請打開寄到 ${h(cloud.s.email)} 的確認信並點連結。沒收到的話，email 可能打錯了，忘記密碼時就救不回來。`, `Open the email sent to ${h(cloud.s.email)} and tap the link. If it never arrives the address may be wrong, and you couldn’t reset your password.`)}<div class="btns"><button class="btn" data-act="cloudverify">${t('再寄一次', 'Send it again')}</button></div></div>`}
+    <p class="sub" style="margin:16px 0">${t('有變動時會自動備份。換手機時，用同一個帳號登入就會全部回來。', 'Changes are backed up on their own. On a new phone, sign in with this account and everything comes back.')}</p>
+    <details><summary>${t('刪除雲端帳號', 'Delete the cloud account')}</summary><form id="erase"><p class="sub" style="margin-bottom:12px">${t('會刪除雲端上的所有資料和帳號。這台手機上的資料會留著。', 'Removes the account and everything stored in the cloud. What’s on this phone stays.')}</p><label class="field"><span>${t('輸入密碼確認', 'Enter your password to confirm')}</span><input type="password" name="pw" autocomplete="current-password" required></label><div class="err" role="alert"></div><button class="btn danger wide" style="margin-bottom:14px">${t('刪除雲端帳號', 'Delete the cloud account')}</button></form></details>`;
+  const isNew = cloudMode === 'new' && !cloud.s;
+  return head + `${cloud.s ? '' : `<div class="chips" style="margin-bottom:16px">${chip('cloudmode', 'new', t('建立帳號', 'Create account'), isNew)}${chip('cloudmode', 'in', t('我有帳號', 'I have an account'), !isNew)}</div>`}
+    <form id="enter"><label class="field"><span>Email</span><input type="email" name="email" value="${h(cloud.s?.email || cloudMail)}" autocomplete="username" autocapitalize="off" required></label>
+    <label class="field"><span>${t('密碼', 'Password')}</span><input type="password" name="pw" autocomplete="${isNew ? 'new-password' : 'current-password'}" ${isNew ? `minlength="8" placeholder="${t('至少 8 個字', 'At least 8 characters')}"` : ''} required></label><div class="err" role="alert"></div>
+    <button class="btn main wide">${isNew ? t('建立帳號並開始備份', 'Create account and start backup') : t('登入', 'Sign in')}</button></form>
+    ${isNew ? '' : `<button class="btn wide" style="margin-top:10px" data-act="cloudreset">${t('忘記密碼', 'Forgot password')}</button>`}
+    ${cloud.s ? `<button class="btn wide" style="margin-top:10px" data-act="cloudleave">${t('登出', 'Sign out')}</button>` : ''}
+    <div class="note" style="margin-top:16px">${t('開啟後，朋友的資料和回憶會存一份在雲端。其他使用者看不到，但管理這個 App 的人技術上看得到內容。請寫你放心的東西。', 'When this is on, a copy of your people and moments is stored in the cloud. Other users can’t see it, but the person who runs this app technically could. Write what you’re comfortable with.')}</div>`;
+};
 /** What the trash shows. Logs hidden only because their person was deleted come back with that person, so they are not listed. */
 const trashed = () => [...data.people.filter(p => p.gone).map(p => ({ kind: 'people', id: p.id, gone: p.gone, title: callName(p), sub: word(GROUPS, p.group) })),
   ...data.logs.filter(l => l.gone).map(l => ({ kind: 'logs', id: l.id, gone: l.gone, title: kindPic(l.kind) + ' ' + word(KINDS, l.kind) + (l.place ? ' · ' + l.place : ''), sub: [showDay(l.date), ...l.who.map(id => data.people.find(p => p.id === id)).filter(Boolean).map(callName)].join(' · ') }))].sort((a, b) => b.gone - a.gone);
@@ -592,7 +738,7 @@ function show(keepScroll) {
   const y = scrollY; draft = null; dirty = false;
   const moved = here !== (location.hash || '#/'); here = location.hash || '#/';
   let r; try { r = here.slice(2).split('/').map(decodeURIComponent); } catch { r = ['']; }
-  const plain = { new: () => screens.editPerson(), logs: screens.logs, settings: screens.settings, trash: screens.trash, copies: screens.copies }[r[0]];
+  const plain = { new: () => screens.editPerson(), logs: screens.logs, settings: screens.settings, trash: screens.trash, copies: screens.copies, cloud: screens.cloud }[r[0]];
   const html = r[0] === 'p' ? (r[2] === 'edit' ? screens.editPerson(r[1]) : screens.person(r[1])) : r[0] === 'log' ? (r[1] === 'with' ? screens.editLog('', r[2]) : screens.editLog(r[1])) : plain ? plain() : screens.home();
   const tab = r[0] === '' || !['p', 'log'].includes(r[0]) && !plain ? '#/' : here;
   document.body.classList.toggle('tabs-on', TABS.includes(tab));
@@ -659,8 +805,8 @@ async function importData(file) {
   let got; try { got = JSON.parse(await file.text()); } catch {}
   if (!got || got.app !== 'memory-log') return toast(t('這不是 Memory Log 的備份檔', 'That isn’t a Memory Log backup file'));
   got = clean.all(got);
-  const before = data, merge = (mine, theirs) => { const m = new Map(mine.map(x => [x.id, x])); for (const x of theirs) if (!m.has(x.id) || x.edited > m.get(x.id).edited) m.set(x.id, x); return [...m.values()]; };
-  if (commit(clean.all({ people: merge(data.people, got.people), logs: merge(data.logs, got.logs) }))) { show(true); toast(t(`已讀入 ${got.people.length} 個人、${got.logs.length} 筆回憶`, `Read ${got.people.length} people and ${got.logs.length} moments`), () => { if (commit(before)) show(true); }); }
+  const before = data;
+  if (commit(clean.all({ people: merge(data.people, got.people), logs: merge(data.logs, got.logs) }))) { show(true); toast(t(`已讀入 ${got.people.length} 個人、${got.logs.length} 筆回憶`, `Read ${got.people.length} people and ${got.logs.length} moments`), () => { if (revert(before)) show(true); }); }
 }
 
 /* ═══ 10. TAPS AND TYPING ═══ */
@@ -683,13 +829,19 @@ const actions = {
   who: b => { const v = b.dataset.v, on = !draft.who.includes(v); draft.who = on ? [...draft.who, v] : draft.who.filter(x => x !== v); touch(); if (on && draft.q) { draft.q = $('#whoq').value = ''; $('#who').innerHTML = pickList(); } else press(b, on); },
   fresh: () => { const p = clean.person({ id: newId(), nick: draft.q.trim(), group: 'work', made: Date.now(), edited: Date.now() }); if (!p) return; draft.fresh.push(p); draft.who.push(p.id); draft.q = $('#whoq').value = ''; touch(); $('#who').innerHTML = pickList(); },
   set: b => { const k = b.dataset.k, v = b.dataset.v; prefs[k] = v; savePrefs(); show(true); if (k === 'pass') schedule(); if (k === 'scene') { scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(passBy, 500); } $(`[data-k="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); },
+  havecloud: () => { cloudMode = 'in'; go('#/cloud'); },
+  cloudmode: b => { cloudMail = $('#enter').email.value; cloudMode = b.dataset.v; show(true); },
+  cloudsync: () => cloud.sync(),
+  cloudleave: async () => { if (await ask(t('登出後會停止備份。這台手機和雲端的資料都會留著。', 'Backup stops when you sign out. Your data stays on this phone and in the cloud.'), t('登出', 'Sign out'), undefined, false)) { cloud.leave(); cloudMode = 'in'; show(); } },
+  cloudverify: async () => { try { await cloud.auth('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: await cloud.fresh() }); toast(t('已寄出，也看看垃圾信件匣', 'Sent. Check the spam folder too')); } catch (e) { toast(cloudErr(e.message)); } },
+  cloudreset: async () => { const f = $('#enter'), email = f.email.value.trim(); if (!email) { $('.err', f).textContent = t('先填 email', 'Enter your email first'); return; } try { await cloud.auth('sendOobCode', { requestType: 'PASSWORD_RESET', email }); } catch (e) { if (e.message !== 'EMAIL_NOT_FOUND') { $('.err', f).textContent = cloudErr(e.message); return; } } toast(t('如果這個 email 有帳號，重設信已寄出', 'If that email has an account, a reset link is on its way')); },
   export: exportData, import: () => $('#file').click(),
   delperson: () => { const id = draft.id, name = callName(person(id)); if (setGone('people', [id], Date.now())) { dropDraft(); home(); toast(t(`已刪除 ${name}`, `Deleted ${name}`), undoGone('people', id)); } },
   dellog: () => { const id = draft.id; if (setGone('logs', [id], Date.now())) { dropDraft(); back(); toast(t('已刪除', 'Deleted'), undoGone('logs', id)); } },
   restore: b => { if (setGone(b.dataset.k, [b.dataset.v], 0)) { show(true); toast(b.dataset.k === 'people' || logs.some(l => l.id === b.dataset.v) ? t('已復原', 'Restored') : t('已復原，但要先復原這筆裡的人才看得到', 'Restored. It will show once you also restore the person in it')); } },
-  purge: async () => { if (!await ask(t('永久刪除這些內容？每天的副本也會一起清掉，之後救不回來。', 'Remove these for good? The daily copies are cleared too, so this can’t be undone.'), t('永久刪除', 'Remove for good'))) return; if (commit(clean.all({ people: data.people.filter(p => !p.gone), logs: data.logs.filter(l => !l.gone) }))) { await safe.reset(); show(true); toast(t('已永久刪除', 'Removed for good')); } },
-  goto: async b => { const c = await safe.read(b.dataset.v); if (!c || !await ask(t('把所有內容換成這一天的樣子？現在的內容會另外留一份，可以再換回來。', 'Change everything back to how it was that day? A copy of what you have now is kept, so you can return.'), t('回到這天', 'Go back'), undefined, false)) return; await safe.save(isoDay() + '~'); if (commit(c)) { show(); toast(t('已回到那一天', 'Done')); } },
-  wipe: async () => { if (!await ask(t(`刪除全部 ${people.length} 個人和 ${logs.length} 筆回憶？${TRASH_DAYS} 天內可以在「最近刪除」復原。`, `Delete all ${people.length} people and ${logs.length} moments? You can restore them from Recently deleted for ${TRASH_DAYS} days.`), t('全部刪除', 'Delete everything'))) return; const before = data, now = Date.now(), all = x => x.gone ? x : { ...x, gone: now, edited: now }; if (commit({ people: data.people.map(all), logs: data.logs.map(all) })) { dropDraft(); show(); toast(t('已全部刪除', 'Everything deleted'), () => { if (commit(before)) show(true); }); } }
+  purge: async () => { if (!await ask(t('永久刪除這些內容？每天的副本也會一起清掉，之後救不回來。', 'Remove these for good? The daily copies are cleared too, so this can’t be undone.'), t('永久刪除', 'Remove for good'))) return; const bury = [...data.people.filter(p => p.gone).map(p => cloud.key('p', p)), ...data.logs.filter(l => l.gone || l.who.every(id => data.people.find(p => p.id === id)?.gone)).map(l => cloud.key('l', l))]; if (commit(clean.all({ people: data.people.filter(p => !p.gone), logs: data.logs.filter(l => !l.gone) }))) { cloud.bury(bury); await safe.reset(); show(true); toast(t('已永久刪除', 'Removed for good')); } },
+  goto: async b => { const c = await safe.read(b.dataset.v); if (!c || !await ask(t('把所有內容換成這一天的樣子？那天之後新增的會移到「最近刪除」。現在的內容會另外留一份。', 'Change everything back to how it was that day? Anything added since moves to Recently deleted. A copy of what you have now is kept.'), t('回到這天', 'Go back'), undefined, false)) return; await safe.save(isoDay() + '~'); if (revert(c)) { show(); toast(t('已回到那一天', 'Done')); } },
+  wipe: async () => { if (!await ask(t(`刪除全部 ${people.length} 個人和 ${logs.length} 筆回憶？${TRASH_DAYS} 天內可以在「最近刪除」復原。`, `Delete all ${people.length} people and ${logs.length} moments? You can restore them from Recently deleted for ${TRASH_DAYS} days.`), t('全部刪除', 'Delete everything'))) return; const before = data, now = Date.now(), all = x => x.gone ? x : { ...x, gone: now, edited: now }; if (commit({ people: data.people.map(all), logs: data.logs.map(all) })) { dropDraft(); show(); toast(t('已全部刪除', 'Everything deleted'), () => { if (revert(before)) show(true); }); } }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-go],[data-act],[data-tab]'); if (!b) return; b.dataset.go ? go(b.dataset.go) : b.dataset.tab ? tabTo(b.dataset.tab) : actions[b.dataset.act](b); });
 // Only the list under a search box is redrawn, so Chinese/Japanese keyboards aren't interrupted while composing.
@@ -705,8 +857,17 @@ $('#app').addEventListener('keydown', e => {
   if (e.target.id === 'newtag') { e.preventDefault(); actions.addtag(); }
   if (e.target.id === 'whoq') { e.preventDefault(); const q = draft.q.trim().toLowerCase(); if (!q) return; const add = $('[data-act="fresh"]'); const hit = $$('#who [data-act="who"]').find(b => b.textContent.toLowerCase() === q); if (hit) { if (hit.getAttribute('aria-pressed') !== 'true') actions.who(hit); } else if (add) actions.fresh(); }
 });
+/** Sign in, create account, or delete account. The password is sent to Firebase and never stored. */
+async function cloudForm(f) {
+  const btn = $('button', f), err = $('.err', f), pw = f.pw.value; err.textContent = ''; btn.disabled = true;
+  try {
+    if (f.id === 'erase') { await cloud.erase(pw); show(); toast(t('雲端帳號已刪除', 'Cloud account deleted')); }
+    else if (await cloud.enter(cloudMode === 'new' && !cloud.s, f.email.value.trim(), pw)) { cloud.state = 'busy'; if (here === '#/cloud') show(); await cloud.sync(); if (here === '#/cloud') show(true); }
+  } catch (e) { err.textContent = cloudErr(e.message); }
+  btn.disabled = false;
+}
 $('#app').addEventListener('submit', e => {
-  e.preventDefault();
+  e.preventDefault(); if (e.target.id) return cloudForm(e.target);
   const fail = msg => { $('.err').textContent = msg; scrollTo(0, 0); };
   const now = Date.now(), put = (list, x) => list.some(o => o.id === x.id) ? list.map(o => o.id === x.id ? x : o) : [...list, x];
   let next = back;
@@ -731,13 +892,13 @@ $('#app').addEventListener('submit', e => {
 $('#file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importData(f); });
 $('#scene').addEventListener('click', () => passBy());
 // Same app open in another tab: pick up its changes so neither tab overwrites the other.
-addEventListener('storage', e => { if (e.key === 'ml-data' || e.key === null) { use(clean.all(readKey('ml-data'))); if (!draft) show(true); } });
+addEventListener('storage', e => { if (e.key === 'ml-cloud' && !cloud.busy) cloud.load(); if (e.key === 'ml-data' || e.key === null) { use(clean.all(readKey('ml-data'))); if (!draft) show(true); } });
 darkMq.addEventListener('change', paintScene); calm.addEventListener('change', paintScene);
-addEventListener('pagehide', keepDraft);
+addEventListener('pagehide', keepDraft); addEventListener('online', () => cloud.sync());
 let shownDay = isoDay();
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { clearTimeout(passTimer); keepDraft(); return; }
-  schedule(4000); if (shownDay !== isoDay()) { shownDay = isoDay(); if (!draft) show(true); }   // reopened on another day: refresh "today", birthdays and season
+  if (document.hidden) { clearTimeout(passTimer); keepDraft(); if (cloud.s && prefs.changes) cloud.sync(); return; }
+  schedule(4000); cloud.sync(); if (shownDay !== isoDay()) { shownDay = isoDay(); if (!draft) show(true); }   // reopened on another day: refresh "today", birthdays and season
 });
 
 /* ═══ 11. START ═══ */
@@ -749,7 +910,8 @@ if (prefs.opened !== isoDay()) {   // the globe shows once a day; other times th
   s.addEventListener('click', bye); setTimeout(bye, calm.matches ? 400 : 1300);
 }
 (async () => {   // main data missing or damaged, but a daily copy exists: offer it
-  if (stored && Array.isArray(stored.people)) return;
+  if (stored && Array.isArray(stored.people)) return cloud.sync();
+  if (cloud.s) { cloud.s.known = {}; cloud.s.since = ''; cloud.save(); await cloud.sync(); if (people.length) return; }   // signed in: fetch everything again
   if (readRaw('ml-data')) try { localStorage.setItem('ml-data-broken', readRaw('ml-data')); } catch {}
   for (const d of await safe.days()) { const c = await safe.read(d); if (c?.people.length) { if (await ask(t(`找不到你的資料，但有 ${showDay(d.slice(0, 10))} 的副本。要用它還原嗎？`, `Your data is missing, but there is a copy from ${showDay(d.slice(0, 10))}. Restore it?`), t('還原', 'Restore'), undefined, false) && commit(c)) show(); return; } }
 })();
