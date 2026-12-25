@@ -14,61 +14,79 @@
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <!--
   MEMORY LOG: one file, no build step, no server. Edit it in the GitHub web editor.
-  Data lives in this browser's localStorage under "ml-data"; settings under "ml-prefs".
-  Quick edits: search for  PRESET_TAGS  GROUPS  KINDS  STATUS  (lists)  or  :root  (colours).
+  Data lives in this browser: localStorage "ml-data" (people and logs), "ml-prefs" (settings), "ml-draft" (unfinished form),
+  and IndexedDB "ml-safe" (one automatic copy per day, last 7 days).
+  Quick edits: search for  PRESET_TAGS  GROUPS  KINDS  STATUS  (lists),  SCENES  (seasons)  or  "1. Colours".
 -->
 <style>
-/* ── 1. Colours: snowy day (light) / snowy night (dark) ── */
+/* ── 1. Colours. Shared first, then one block per scene (light, then dark) ── */
 :root {
-  --bg: #E6EDF4; --card: #FFFFFF; --soft: #F1F5F9; --line: #CDD8E3; --text: #1B2A3D; --sub: #55677C;
-  --accent: #AE2F4A; --on-accent: #FFFFFF; --danger: #B3261E;
-  --good: #1E7A46; --ok: #8A6100; --care: #B3261E;
-  --hill-back: #C6D5E4; --hill: #F8FBFD; --hill-edge: #D3DFEA; --pine: #3E6B5C; --house: #8C5A4B; --window: #FFD27A;
-  --flake: radial-gradient(circle, #fff 0 35%, #B9CCE0 70%, rgba(150,175,205,0) 100%);
+  --card: #FFFFFF; --soft: #F4F6F9; --line: #D0D8E0; --text: #1B2A3D; --sub: #526376; --danger: #B3261E;
+  --good: #1E7A46; --ok: #846000; --care: #B3261E; --house: #8C5A4B; --window: #FFD27A; --roof: #FFFFFF; --cap: #FFFFFF; --pine: #3E6B5C;
+  --bg: #E6EDF4; --sky1: #A9C6E2; --sky2: #DDE8F2; --hill: #C3D4E4; --accent: #AE2F4A; --on-accent: #FFFFFF;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #101A2B; --card: #1A273B; --soft: #223149; --line: #31425C; --text: #EAF0F7; --sub: #A2B3C8;
-  --accent: #FF9CAA; --on-accent: #35101A; --danger: #FF9187;
-  --good: #7BD7A0; --ok: #F0C667; --care: #FF9187;
-  --hill-back: #263A56; --hill: #C3D2E2; --hill-edge: #92A9C2; --pine: #2C5548; --house: #5F3C38; --window: #FFCB66;
-  --flake: radial-gradient(circle, #fff 0 45%, rgba(255,255,255,0) 100%);
+  --card: #1A273B; --soft: #223149; --line: #34455F; --text: #EAF0F7; --sub: #A6B6CA; --danger: #FF9187;
+  --good: #7BD7A0; --ok: #F0C667; --care: #FF9187; --house: #6B463F; --window: #FFCB66; --roof: #C9D7E6; --cap: #C9D7E6; --pine: #2F5D50;
+  --bg: #101A2B; --sky1: #0A1222; --sky2: #20375A; --hill: #1D3150; --accent: #FF9CAA; --on-accent: #2B1018;
   color-scheme: dark;
 }
+[data-scene="spring"] { --bg: #F3EDF1; --sky1: #BFDDEB; --sky2: #FBE6EC; --hill: #BBD3AE; --accent: #A5376A; --roof: #A65B4A; --cap: transparent; }
+[data-scene="summer"] { --bg: #F0EEE4; --sky1: #8CCBE6; --sky2: #E2F3F5; --hill: #3F9DB4; --accent: #0B6A81; --roof: #C98B3C; --cap: transparent; }
+[data-scene="autumn"] { --bg: #F1ECE9; --sky1: #B4CBDA; --sky2: #F8E3CF; --hill: #D3AE80; --accent: #A04417; --roof: #7A4A3A; --cap: transparent; }
+[data-scene="lunar"] { --bg: #F5ECEA; --sky1: #EBB7A6; --sky2: #FBE7DA; --hill: #DDA596; --accent: #B3261E; --roof: #8E2B22; --cap: transparent; }
+[data-scene="moon"] { --bg: #ECEDF5; --sky1: #A9B1DB; --sky2: #E8E4F2; --hill: #B4B8D8; --accent: #474C9C; --roof: #5C5F8A; --cap: transparent; }
+[data-scene="newyear"] { --sky1: #98A9D6; --sky2: #E3E3F3; --accent: #474C9C; }
+[data-theme="dark"][data-scene="spring"] { --bg: #171A2A; --sky1: #101426; --sky2: #43355C; --hill: #2C3D44; --accent: #FFA8CF; --roof: #8A4C42; }
+[data-theme="dark"][data-scene="summer"] { --bg: #0F1C28; --sky1: #07111F; --sky2: #1D4660; --hill: #14566A; --accent: #7FD6E8; --roof: #9A6A34; }
+[data-theme="dark"][data-scene="autumn"] { --bg: #1B1A24; --sky1: #11131F; --sky2: #4D3543; --hill: #453238; --accent: #FFB37A; --roof: #6A4035; }
+[data-theme="dark"][data-scene="lunar"] { --bg: #1F161D; --sky1: #180D16; --sky2: #5A2330; --hill: #46202B; --accent: #FF9F92; --roof: #8E2B22; }
+[data-theme="dark"][data-scene="moon"] { --bg: #14172B; --sky1: #0B0E20; --sky2: #333A70; --hill: #262C55; --accent: #BDC1FF; --roof: #4A4E7C; }
+[data-theme="dark"][data-scene="newyear"] { --sky1: #080C1C; --sky2: #2A3266; --hill: #202A50; --accent: #BDC1FF; }
 /* ── 2. Base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-:root { --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px); --ground: calc(54px + var(--sb)); }
+:root { --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px); --sceneh: calc(172px + var(--st)); --tabh: calc(60px + var(--sb)); }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
   font: 16px/1.5 ui-rounded, "SF Pro Rounded", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; touch-action: manipulation; }
-button:active { transform: scale(.97); }
+button { transition: transform .12s; } button:active { transform: scale(.97); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-#app { max-width: 640px; margin: 0 auto; padding: calc(16px + var(--st)) 16px calc(var(--ground) + 100px); }
-h1 { font-size: 26px; line-height: 1.2; font-weight: 700; }
+h1:focus { outline: none; }
+#app { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: calc(12px + var(--st)) 16px calc(40px + var(--sb)); }
+.tabs-on #app { margin-top: var(--sceneh); padding-top: 4px; padding-bottom: calc(var(--tabh) + 40px); }
+.enter { animation: enter .2s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+h1 { font-size: 26px; line-height: 1.25; font-weight: 700; }
 h2 { font-size: 15px; font-weight: 600; color: var(--sub); margin: 24px 0 8px; }
 .sub { color: var(--sub); font-size: 14px; }
 .wrap { overflow-wrap: anywhere; white-space: pre-wrap; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.block { display: block; }
 /* ── 3. Pieces ── */
-.bar { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 16px; }
-.bar h1 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.bar.inner h1 { font-size: 19px; }
-.icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); flex: none; }
-.icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tophead { position: absolute; left: 16px; right: 16px; top: calc(-1 * var(--sceneh) + var(--st) + 18px); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.tophead > button { pointer-events: auto; }
+.tophead p { font-size: 14px; }
+.bar { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; gap: 8px; margin: calc(-12px - var(--st)) -16px 12px; padding: calc(8px + var(--st)) 16px 8px; background: var(--bg); }
+.bar h1 { flex: 1; min-width: 0; font-size: 19px; overflow-wrap: anywhere; }
+.icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); flex: none; position: relative; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; line-height: 20px; }
 .btn { min-height: 46px; padding: 10px 18px; border-radius: 12px; font-weight: 600; background: var(--card); border: 1px solid var(--line); }
 .btn.main { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .btn.danger { color: var(--danger); }
 .btn.wide { width: 100%; }
+.btn.slim { min-height: 44px; padding: 8px 16px; flex: none; }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-.btns .btn { flex: 1 1 140px; }
+.btns .btn { flex: 1 1 130px; }
 .card { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 8px; }
 .person { display: flex; gap: 12px; align-items: center; }
 .person .body { flex: 1; min-width: 0; }
 .name { font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
 .name small { font-weight: 400; font-size: 14px; color: var(--sub); margin-left: 4px; }
-.ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 18px; color: #fff; flex: none; }
+.ava, .pic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 18px; color: #fff; flex: none; }
+.pic { background: var(--soft); font-size: 21px; }
 .ava.big { width: 68px; height: 68px; font-size: 28px; }
 .ava.mini { width: 26px; height: 26px; font-size: 13px; }
 .st { font-size: 13px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
@@ -77,94 +95,140 @@ h2 { font-size: 15px; font-weight: 600; color: var(--sub); margin: 24px 0 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 3px 16px; }
 .chips.scroll::-webkit-scrollbar { display: none; }
-.chip { min-height: 40px; padding: 6px 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); font-size: 15px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.chip { min-height: 42px; padding: 6px 14px; border-radius: 21px; background: var(--card); border: 1px solid var(--line); font-size: 15px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; flex: none; }
 .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip[aria-pressed="true"] .st { color: inherit; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--sub); overflow-wrap: anywhere; }
-.field { display: block; margin-bottom: 16px; }
+.field { display: block; margin-bottom: 18px; }
 .field > span, .label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 input[type=text], input[type=search], input[type=date], select, textarea { width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 16px; -webkit-appearance: none; appearance: none; }
 select { padding-right: 38px; background-image: linear-gradient(45deg, transparent 50%, var(--sub) 50%), linear-gradient(-45deg, transparent 50%, var(--sub) 50%); background-size: 6px 6px; background-position: right 20px center, right 14px center; background-repeat: no-repeat; }
-textarea { min-height: 110px; resize: vertical; display: block; }
-::placeholder { color: var(--sub); opacity: .85; }
+textarea { min-height: 120px; resize: vertical; display: block; }
+::placeholder { color: var(--sub); opacity: 1; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .two > * { min-width: 0; }
-.row { display: flex; gap: 8px; } .row > input { flex: 1; min-width: 0; }
-.filters { display: grid; gap: 8px; margin: 10px 0 14px; }
+.row { display: flex; gap: 8px; align-items: center; } .row > input { flex: 1; min-width: 0; width: auto; }
+details { border: 1px solid var(--line); border-radius: 14px; background: var(--soft); padding: 0 14px; margin-bottom: 18px; }
+summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--sub); }
+details[open] summary::after { content: "–"; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
 .facts dt { color: var(--sub); } .facts dd { overflow-wrap: anywhere; }
-.logtop { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--sub); }
-.logtop b { color: var(--text); }
+.log { display: flex; gap: 12px; }
+.log > .body { flex: 1; min-width: 0; }
+.logtop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: 14px; color: var(--sub); }
+.logtop b { color: var(--text); font-size: 16px; overflow-wrap: anywhere; min-width: 0; }
 .withs { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: 14px; }
 .withs > span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
 .empty { text-align: center; padding: 20px 8px; }
-.empty svg { width: 168px; height: auto; }
-.empty p { color: var(--sub); max-width: 34ch; margin: 8px auto 20px; }
-.err { color: var(--danger); font-size: 14px; font-weight: 600; margin-bottom: 12px; }
-.note { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; }
-.note .btn { margin-top: 10px; }
-.fab { position: fixed; z-index: 30; right: max(16px, calc(50vw - 304px)); bottom: calc(var(--ground) + 14px); min-height: 54px; padding: 0 22px; border-radius: 27px; background: var(--accent); color: var(--on-accent); font-weight: 700; box-shadow: 0 4px 14px rgba(10,20,40,.28); }
+.empty svg.globe { width: 150px; height: auto; }
+.empty p { color: var(--sub); max-width: 34ch; margin: 12px auto 20px; }
+.err { color: var(--danger); font-size: 15px; font-weight: 600; } .err:not(:empty) { margin-bottom: 14px; }
+.note { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin-bottom: 12px; }
+.note .btns { margin-top: 10px; }
+#tabs { display: none; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: var(--tabh); padding-bottom: var(--sb); background: var(--card); border-top: 1px solid var(--line); justify-content: center; }
+.tabs-on #tabs { display: flex; }
+#tabs button { flex: 1 1 0; max-width: 150px; font-size: 12px; font-weight: 600; color: var(--sub); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+#tabs button[aria-current] { color: var(--accent); }
+#tabs .plus span { display: grid; place-items: center; width: 52px; height: 44px; border-radius: 16px; background: var(--accent); color: var(--on-accent); }
 dialog { margin: auto; width: min(360px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--card); color: var(--text); }
 dialog::backdrop { background: rgba(8,14,26,.55); }
-dialog p { margin: 0 0 18px; overflow-wrap: anywhere; }
-#toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--ground) + 80px); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 12px; font-size: 15px; max-width: calc(100vw - 32px); opacity: 0; transition: opacity .2s; pointer-events: none; }
-#toast.on { opacity: 1; }
-/* ── 4. Scene: snow, hills, lights, things passing by ── */
-#snow { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
-#snow i { position: absolute; top: -12px; border-radius: 50%; background: var(--flake); animation: fall linear infinite; }
-@keyframes fall { 50% { transform: translate3d(calc(var(--drift) * -.5), 52vh, 0); } 100% { transform: translate3d(var(--drift), 106vh, 0); } }
-#ground { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: var(--ground); width: 100%; display: block; }
-#ground:active { transform: none; }
-#ground svg { position: absolute; display: block; }
-#ground .hills { left: 0; bottom: 0; width: 100%; height: 100%; }
-#ground .village { bottom: calc(22px + var(--sb)); height: 46px; width: auto; overflow: visible; }
-#ground .rail { position: absolute; left: 0; right: 0; bottom: calc(9px + var(--sb)); height: 5px; border-top: 2px solid #64788E; background: repeating-linear-gradient(90deg, #64788E 0 3px, transparent 3px 11px); opacity: .7; }
-#ground .bulb { display: none; }
-.festive #ground .bulb { display: block; }
-#sky { position: fixed; z-index: 25; inset: 0; overflow: hidden; pointer-events: none; }
+dialog > p { margin: 0 0 18px; overflow-wrap: anywhere; }
+#sheet { width: min(640px, 100vw); max-width: 100vw; max-height: 85vh; margin: auto auto 0; border-radius: 20px 20px 0 0; border-width: 1px 0 0; padding: 18px 16px calc(18px + var(--sb)); overflow-y: auto; }
+#sheet[open] { animation: up .2s ease-out; } @keyframes up { from { transform: translateY(60px); opacity: 0; } }
+#toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tabh) + 16px); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; background: var(--text); color: var(--bg); padding: 4px 18px; min-height: 46px; border-radius: 14px; font-size: 15px; width: max-content; max-width: calc(100vw - 32px); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+#toast.on { opacity: 1; visibility: visible; }
+#toast button { font-weight: 700; min-height: 44px; padding: 0 8px; margin-right: -8px; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+/* ── 4. Scene: the picture at the top, and what falls behind the cards ── */
+#scene { display: none; position: absolute; z-index: 0; top: 0; left: 0; right: 0; width: 100%; height: var(--sceneh); overflow: hidden; background: linear-gradient(var(--sky1), var(--sky2)); }
+.tabs-on #scene { display: block; } #scene:active { transform: none; }
+#scene > svg, #scene > span { position: absolute; display: block; }
+.orb { width: 46px; height: 46px; border-radius: 50%; background: #FFF3CF; right: 24%; top: calc(var(--st) + 26px); box-shadow: 0 0 26px rgba(255,240,200,.65); }
+[data-scene="moon"] .orb { width: 88px; height: 88px; right: 20%; top: calc(var(--st) + 22px); background: radial-gradient(circle at 34% 40%, #F1DDA4 0 11%, transparent 12%), radial-gradient(circle at 62% 64%, #F1DDA4 0 15%, transparent 16%), #FFF3CF; }
+.hills { left: 0; bottom: 0; width: 100%; height: 74px; }
+.village { bottom: 16px; height: 64px; width: auto; overflow: visible; }
+.rail { left: 0; right: 0; bottom: 6px; height: 5px; border-top: 2px solid var(--sub); background: repeating-linear-gradient(90deg, var(--sub) 0 3px, transparent 3px 11px); opacity: .5; }
+[data-scene="summer"] .rail { display: none; }
+.bulb { display: none; } [data-scene="christmas"] .bulb { display: inline; }
+#hang { top: var(--st); left: 0; right: 0; height: 22px; display: flex !important; justify-content: space-between; border-top: 1px solid var(--sub); pointer-events: none; }
+#hang i { width: 6px; height: 9px; border-radius: 40% 40% 50% 50%; animation: glow 1.8s ease-in-out infinite alternate; }
+#hang i.lan { width: 17px; height: 19px; margin-top: 3px; border-radius: 45%; background: linear-gradient(90deg, #C22A20, #F0553F 50%, #C22A20); border: solid #F2C14E; border-width: 2px 0; animation-name: sway; transform-origin: 50% -4px; }
+#hang i.flag { width: 0; height: 0; border-radius: 0; border: 8px solid transparent; border-top: 14px solid var(--c); border-bottom: 0; animation: none; }
+@keyframes glow { from { opacity: .35; } } @keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+#sky { position: absolute; inset: 0; pointer-events: none; display: block; }
 .fly { position: absolute; left: 0; will-change: transform; }
 .fly svg { display: block; width: 100%; height: auto; overflow: visible; }
 .fly.bob svg { animation: bob 2.4s ease-in-out infinite alternate; }
+.fly.hop svg { animation: hop .55s ease-in-out infinite alternate; }
 @keyframes bob { from { transform: translateY(-4px) rotate(-1.5deg); } to { transform: translateY(5px) rotate(1.5deg); } }
+@keyframes hop { from { transform: translateY(0) rotate(4deg); } to { transform: translateY(-15px) rotate(-6deg); } }
+.flap { animation: flap .32s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; } .flap.slow { animation-duration: .6s; }
+@keyframes flap { to { transform: scaleY(.25); } }
 .puff { animation: puff 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes puff { from { transform: scale(.4); opacity: .9; } to { transform: translate(-26px, -16px) scale(2); opacity: 0; } }
 .wheel { animation: spin .9s linear infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes spin { to { transform: rotate(360deg); } }
-#lights { display: none; position: fixed; z-index: 39; top: var(--st); left: 0; right: 0; height: 10px; justify-content: space-between; pointer-events: none; overflow: hidden; border-top: 1px solid var(--pine); }
-.festive #lights { display: flex; }
-#lights i { width: 5px; height: 8px; border-radius: 40% 40% 50% 50%; animation: glow 1.8s ease-in-out infinite alternate; }
-@keyframes glow { from { opacity: .35; } }
-/* ── 5. Opening: the snow globe ── */
-#splash { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 14px; width: 100%; background: #101A2B; color: #EAF0F7; transition: opacity .45s; }
-#splash svg { width: min(230px, 60vw); height: auto; animation: shake .8s ease-in-out .15s; transform-origin: 50% 100%; }
+.dot { position: fixed; z-index: 70; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; }
+#sky .dot { position: absolute; width: 5px; height: 5px; }
+#falling { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+#falling i { position: absolute; top: -16px; animation: fall linear infinite; }
+#falling i::before { content: ""; display: block; width: 100%; height: 100%; }
+.f-snow::before { border-radius: 50%; background: radial-gradient(circle, #fff 0 40%, #AFC4DA 75%, rgba(150,175,205,0) 100%); }
+[data-theme="dark"] .f-snow::before { background: radial-gradient(circle, #fff 0 45%, rgba(255,255,255,0) 100%); }
+.f-petal::before { border-radius: 80% 10% 80% 30%; background: #F09DBB; animation: tumble 3.4s linear infinite; }
+.f-leaf::before { border-radius: 0 80% 10% 80%; background: var(--c); animation: tumble 4.2s linear infinite; }
+.f-gold::before { border-radius: 50%; background: #E9A92F; animation: tumble 3s linear infinite; }
+.f-paper::before { border-radius: 1px; background: var(--c); animation: tumble 1.9s linear infinite; }
+#falling i.f-fly { top: var(--y); animation: drift ease-in-out infinite alternate; }
+.f-fly::before { border-radius: 50%; background: #F5C842; box-shadow: 0 0 8px 2px rgba(245,200,66,.6); animation: glow 1.6s ease-in-out infinite alternate; }
+@keyframes fall { 50% { transform: translate3d(calc(var(--drift) * -.5), 52vh, 0); } 100% { transform: translate3d(var(--drift), 106vh, 0); } }
+@keyframes drift { 33% { transform: translate(var(--drift), -30px); } 66% { transform: translate(-20px, 26px); } to { transform: translate(calc(var(--drift) * -1), -14px); } }
+@keyframes tumble { to { transform: rotate3d(1, .6, 1, 360deg); } }
+/* ── 5. Opening: the globe (once a day) ── */
+#splash { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 14px; width: 100%; background: var(--bg); transition: opacity .35s; }
+#splash svg { width: min(220px, 58vw); height: auto; animation: shake .8s ease-in-out .1s; transform-origin: 50% 100%; }
 #splash b { font-size: 28px; }
 #splash.bye { opacity: 0; pointer-events: none; }
 @keyframes shake { 20% { transform: rotate(-7deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } }
 .gsnow circle { animation: gfall 3.4s linear infinite; }
 @keyframes gfall { 0% { transform: translateY(-20px); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateY(95px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #snow { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #falling { display: none; } }
 </style>
 </head>
 <body>
-<button id="splash" aria-label="Memory Log"></button>
+<button id="scene"></button>
+<div id="falling" aria-hidden="true"></div>
 <main id="app"></main>
-<div id="sky" aria-hidden="true"></div>
-<button id="ground"></button>
-<div id="lights" aria-hidden="true"></div>
-<div id="snow" aria-hidden="true"></div>
+<nav id="tabs"></nav>
 <div id="toast" role="status"></div>
-<dialog id="ask"><p></p><div class="btns"><button class="btn" value="no"></button><button class="btn" value="yes"></button></div></dialog>
+<dialog id="sheet"></dialog>
+<dialog id="ask"><p></p><div class="btns"><button class="btn"></button><button class="btn"></button></div></dialog>
 <input type="file" id="file" accept=".json,application/json" hidden>
 
 <script>
 'use strict';
-/* ═══ 1. LISTS YOU CAN EDIT  [id, 中文, English]. Keep the ids, change the words. ═══ */
+/* ═══ 1. LISTS YOU CAN EDIT  [id, 中文, English, picture]. Keep the ids, change the words. ═══ */
 const GROUPS = [['work','同事','Colleague'], ['friend','朋友','Friend'], ['family','家人','Family'], ['other','其他','Other']];
-const KINDS  = [['chat','聊天','Chat'], ['meal','吃飯','Meal'], ['coffee','咖啡','Coffee'], ['work','工作','Work'], ['trip','出遊','Outing'], ['party','聚會','Party'], ['help','幫忙','Favour'], ['other','其他','Other']];
+const KINDS  = [['chat','聊天','Chat','💬'], ['meal','吃飯','Meal','🍜'], ['coffee','咖啡','Coffee','☕'], ['work','工作','Work','💼'], ['trip','出遊','Outing','🚗'], ['party','聚會','Party','🎉'], ['help','幫忙','Favour','🤝'], ['other','其他','Other','📝']];
 const STATUS = [['good','推薦','Great'], ['ok','普通','Okay'], ['care','注意','Careful']];
 const PRESET_TAGS = [['好咖','Easygoing'], ['細心','Thoughtful'], ['好笑','Funny'], ['專業','Professional'], ['八卦','Gossip'], ['合拍','We click'], ['飯友','Lunch buddy'], ['難搞','Difficult']];
-const SNOW = { off: 0, light: 14, medium: 28, heavy: 50 };      // number of flakes
-const PASS_EVERY = [35, 70];                                    // seconds between passers-by
-const COLOURS = ['#A8455A', '#3F6F8F', '#4C7A5B', '#8A5A9A', '#A0622D', '#4F62A8', '#2F7A7A', '#7A5648'];
+/* Seasons and festivals. fall = what drifts down, pass = who crosses the picture (see PASSERS), when = shown automatically on these days. */
+const SCENES = {
+  newyear:   { zh: '跨年', en: 'New Year',      fall: 'snow',  trees: 'pine',    pass: ['firework', 'firework', 'plane', 'train'], when: (m, d) => (m === 12 && d >= 30) || (m === 1 && d <= 2) },
+  christmas: { zh: '聖誕', en: 'Christmas',     fall: 'snow',  trees: 'pine',    pass: ['sleigh', 'train', 'balloon', 'plane'], when: (m, d) => m === 12 && d <= 26 },
+  lunar:     { zh: '農曆新年', en: 'Lunar New Year', fall: 'petal', trees: 'blossom', pass: ['firework', 'lantern', 'train'], when: (m, d, lm, ld) => (lm === 12 && ld >= 29) || (lm === 1 && ld <= 15) },
+  moon:      { zh: '中秋', en: 'Mid-Autumn',    fall: 'gold',  trees: 'pine',    pass: ['rabbit', 'lantern', 'geese'], when: (m, d, lm, ld) => lm === 8 && ld >= 10 && ld <= 17 },
+  spring:    { zh: '春天', en: 'Spring',        fall: 'petal', trees: 'blossom', pass: ['butterfly', 'bird', 'train', 'paper', 'balloon'], when: m => m >= 3 && m <= 5 },
+  summer:    { zh: '夏天', en: 'Summer',        fall: 'fly',   trees: 'palm',    pass: ['boat', 'whale', 'plane', 'paper'], when: m => m >= 6 && m <= 8 },
+  autumn:    { zh: '秋天', en: 'Autumn',        fall: 'leaf',  trees: 'maple',   pass: ['geese', 'train', 'balloon', 'paper'], when: m => m >= 9 && m <= 11 },
+  winter:    { zh: '冬天', en: 'Winter',        fall: 'snow',  trees: 'pine',    pass: ['train', 'plane', 'balloon', 'paper'], when: () => true }
+};
+const AMOUNT = { off: 0, light: 14, medium: 28, heavy: 50 };    // things falling
+const PASS_EVERY = [25, 55];                                    // seconds between passers-by
+const TRASH_DAYS = 30, SAFE_DAYS = 7;
+const COLOURS = ['#A8455A', '#3F6F8F', '#457352', '#8A5A9A', '#A0622D', '#4F62A8', '#2F7575', '#7A5648'];
+const PARTY = ['#E8596E', '#F2B838', '#4FA67A', '#5A93D6', '#A877CC'];
 
 /* ═══ 2. SMALL HELPERS ═══ */
 const $ = (s, el = document) => el.querySelector(s);
@@ -172,7 +236,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const h = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const pad = n => String(n).padStart(2, '0');
+const rnd = (a, b) => a + Math.random() * (b - a);
 const isoDay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());   // local date, not UTC
+const daysBack = n => { const d = new Date(); d.setDate(d.getDate() - n); return isoDay(d); };
 const dayNum = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 const t = (zh, en) => prefs.lang === 'en' ? en : zh;
 const word = (list, id) => { const x = list.find(a => a[0] === id); return x ? t(x[1], x[2]) : ''; };
@@ -180,7 +246,8 @@ const tagWord = tag => { const x = PRESET_TAGS.find(a => a[0] === tag); return x
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const darkMq = matchMedia('(prefers-color-scheme: dark)');
 
-/* ═══ 3. DATA (this device only) ═══ */
+/* ═══ 3. DATA (this device only) ═══
+   Deleting only sets "gone" (a time). Gone items are hidden, can be restored for TRASH_DAYS, then drop out in clean.all. */
 const clean = {   // everything loaded or imported goes through here
   text: (v, max = 5000) => typeof v === 'string' ? v.slice(0, max) : '',
   pick: (list, v, d) => list.some(a => a[0] === v) ? v : d,
@@ -191,118 +258,185 @@ const clean = {   // everything loaded or imported goes through here
       status: clean.pick(STATUS, p.status, ''), where: clean.text(p.where, 200), met: clean.text(p.met, 300), likes: clean.text(p.likes, 500),
       bday: /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(p.bday) ? p.bday : '', notes: clean.text(p.notes),
       tags: Array.isArray(p.tags) ? [...new Set(p.tags.filter(x => typeof x === 'string' && x).map(x => x.slice(0, 30)))] : [],
-      made: clean.time(p.made), edited: clean.time(p.edited) };
+      made: clean.time(p.made), edited: clean.time(p.edited), gone: clean.time(p.gone) };
     return c.name || c.nick ? c : null;
   },
   log(l) {
     if (!l || typeof l.id !== 'string' || !l.id || !/^\d{4}-\d\d-\d\d$/.test(l.date) || !Array.isArray(l.who)) return null;
     return { id: l.id.slice(0, 60), date: l.date, who: [...new Set(l.who.filter(x => typeof x === 'string'))], kind: clean.pick(KINDS, l.kind, 'other'),
-      place: clean.text(l.place, 200), note: clean.text(l.note), made: clean.time(l.made), edited: clean.time(l.edited) };
+      place: clean.text(l.place, 200), note: clean.text(l.note), made: clean.time(l.made), edited: clean.time(l.edited), gone: clean.time(l.gone) };
   },
   all(d) {
-    const people = (Array.isArray(d?.people) ? d.people : []).map(clean.person).filter(Boolean);
+    const kept = x => x && (!x.gone || Date.now() - x.gone < TRASH_DAYS * 864e5);
+    const people = (Array.isArray(d?.people) ? d.people : []).map(clean.person).filter(kept);
     const ids = new Set(people.map(p => p.id));
-    const logs = (Array.isArray(d?.logs) ? d.logs : []).map(clean.log).filter(Boolean)
+    const logs = (Array.isArray(d?.logs) ? d.logs : []).map(clean.log).filter(kept)
       .map(l => ({ ...l, who: l.who.filter(x => ids.has(x)) })).filter(l => l.who.length);
     return { people, logs };
   }
 };
-const readKey = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-let data = clean.all(readKey('ml-data'));
-let prefs = { lang: /^zh/i.test(navigator.language) ? 'zh' : 'en', theme: 'auto', snow: 'medium', festive: 'auto', pass: 'mix', sort: 'recent', changes: 0, ...readKey('ml-prefs') };
+const readRaw = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const readKey = k => { try { return JSON.parse(readRaw(k)); } catch { return null; } };
+let data, people, logs;   // data = everything stored; people and logs = what is visible
+function use(d) { data = d; people = d.people.filter(p => !p.gone); const ids = new Set(people.map(p => p.id)); logs = d.logs.filter(l => !l.gone && l.who.some(x => ids.has(x))); }
+const stored = readKey('ml-data');
+use(clean.all(stored));
+const oldPrefs = readKey('ml-prefs') || {};
+let prefs = { lang: /^zh/i.test(navigator.language) ? 'zh' : 'en', theme: 'auto', scene: 'auto', snow: 'medium', pass: 'on', sort: 'recent', changes: 0, backed: 0, opened: '', ...oldPrefs };
+if (prefs.pass !== 'off') prefs.pass = 'on';
+if (prefs.scene !== 'auto' && !SCENES[prefs.scene]) prefs.scene = 'auto';
 function savePrefs() { try { localStorage.setItem('ml-prefs', JSON.stringify(prefs)); } catch {} }
 /** Saves new data. Returns false (and keeps the old data) if the browser refuses. */
 function commit(next) {
   try { localStorage.setItem('ml-data', JSON.stringify(next)); }
   catch { toast(t('存不進去：瀏覽器空間已滿或被封鎖', 'Not saved: browser storage is full or blocked')); return false; }
-  data = next; prefs.changes++; savePrefs();
+  use(next); prefs.changes++; prefs.backed ||= Date.now(); savePrefs();
   navigator.storage?.persist?.().catch(() => {});
+  clearTimeout(safe.timer); safe.timer = setTimeout(() => safe.save(), 800);
   return true;
 }
-const person = id => data.people.find(p => p.id === id);
+/** Marks items as deleted (at = time) or restores them (at = 0). */
+const setGone = (kind, ids, at) => commit({ ...data, [kind]: data[kind].map(x => ids.includes(x.id) ? { ...x, gone: at, edited: Date.now() } : x) });
+/* Safety copies: one per day in IndexedDB. Helps against mistakes and damaged data, not against a lost phone. */
+const safe = {
+  timer: 0,
+  open: () => new Promise((ok, no) => { const r = indexedDB.open('ml-safe', 1); r.onupgradeneeded = () => r.result.createObjectStore('days'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }),
+  async run(mode, work) {
+    try { const db = await safe.open(); return await new Promise((ok, no) => { const tx = db.transaction('days', mode); const r = work(tx.objectStore('days')); tx.oncomplete = () => { db.close(); ok(r?.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; }); }
+    catch { return null; }   // private mode or blocked: the app still works without copies
+  },
+  save: (key = isoDay()) => safe.run('readwrite', s => { s.put(JSON.stringify(data), key); const k = s.getAllKeys(); k.onsuccess = () => k.result.sort().slice(0, -SAFE_DAYS).forEach(x => s.delete(x)); }),
+  days: async () => ((await safe.run('readonly', s => s.getAllKeys())) || []).sort().reverse(),
+  read: async day => { try { return clean.all(JSON.parse(await safe.run('readonly', s => s.get(day)))); } catch { return null; } },
+  reset: () => { clearTimeout(safe.timer); return safe.run('readwrite', s => { s.clear(); s.put(JSON.stringify(data), isoDay()); }); }
+};
+const person = id => people.find(p => p.id === id);
 const callName = p => p.nick || p.name;
 const byNew = (a, b) => b.date.localeCompare(a.date) || b.made - a.made;
-const logsOf = id => data.logs.filter(l => l.who.includes(id)).sort(byNew);
-const lastSeen = () => { const m = {}; for (const l of data.logs) for (const w of l.who) if (!m[w] || l.date > m[w]) m[w] = l.date; return m; };
-const allTags = (extra = []) => [...new Set([...PRESET_TAGS.map(x => x[0]), ...data.people.flatMap(p => p.tags), ...extra])];
+const logsOf = id => logs.filter(l => l.who.includes(id)).sort(byNew);
+const lastSeen = () => { const m = {}; for (const l of logs) for (const w of l.who) if (!m[w] || l.date > m[w]) m[w] = l.date; return m; };
+const allTags = (extra = []) => [...new Set([...PRESET_TAGS.map(x => x[0]), ...people.flatMap(p => p.tags), ...extra])];
+const daysSince = iso => dayNum(isoDay()) - dayNum(iso);
 function ago(iso) {
-  const n = dayNum(isoDay()) - dayNum(iso);
+  const n = daysSince(iso);
   if (n < 0) return showDay(iso);
   if (n === 0) return t('今天', 'today'); if (n === 1) return t('昨天', 'yesterday');
   if (n < 30) return t(n + ' 天前', n + ' days ago');
   if (n < 365) { const m = Math.floor(n / 30); return t(m + ' 個月前', m + (m === 1 ? ' month ago' : ' months ago')); }
   const y = Math.floor(n / 365); return t(y + ' 年前', y + (y === 1 ? ' year ago' : ' years ago'));
 }
-const showDay = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString(t('zh-TW', 'en-GB'), { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' }); };
-const showBday = b => { const [m, d] = b.split('-').map(Number); return new Date(2024, m - 1, d).toLocaleDateString(t('zh-TW', 'en-GB'), { month: 'short', day: 'numeric' }); };
+const showDate = (d, o) => d.toLocaleDateString(t('zh-TW', 'en-GB'), o);
+const showDay = iso => { const [y, m, d] = iso.split('-').map(Number); return showDate(new Date(y, m - 1, d), { ...(y === new Date().getFullYear() ? {} : { year: 'numeric' }), month: 'short', day: 'numeric', weekday: 'short' }); };
+const showMonth = iso => { const [y, m] = iso.split('-').map(Number); return showDate(new Date(y, m - 1, 1), { year: 'numeric', month: 'long' }); };
+const showBday = b => { const [m, d] = b.split('-').map(Number); return showDate(new Date(2024, m - 1, d), { month: 'short', day: 'numeric' }); };
 function daysToBday(b) {
-  const [m, d] = b.split('-').map(Number), now = new Date(), today = dayNum(isoDay());
-  let n = Date.UTC(now.getFullYear(), m - 1, d) / 864e5 - today;
-  return n < 0 ? Date.UTC(now.getFullYear() + 1, m - 1, d) / 864e5 - today : n;
+  const [m, d] = b.split('-').map(Number), y = new Date().getFullYear(), today = dayNum(isoDay());
+  const n = Date.UTC(y, m - 1, d) / 864e5 - today;
+  return n < 0 ? Date.UTC(y + 1, m - 1, d) / 864e5 - today : n;
 }
 
 /* ═══ 4. PICTURES ═══ */
-const line = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const I = { back: line('M15 5l-7 7 7 7'), add: line('M10 11a4 4 0 100-8 4 4 0 000 8zM3 21c0-4 3-6.500 7-6.500 1.500 0 2.800.300 4 1M19 14v7M15.500 17.500h7'),
-  list: line('M5 4h14v17H5zM9 9h6M9 13h6M9 17h3M9 2v4M15 2v4'), gear: line('M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5'), edit: line('M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z') };
-const TREE = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-40L10-24H6L15-11H8L19 3H-19L-8-11H-15L-6-24H-10Z" fill="var(--pine,#3E6B5C)"/><path d="M0-40L6-30Q0-27-6-30ZM-9-13Q0-8 9-13L15-11H-15Z" fill="#fff" opacity=".85"/><path d="M-3 3h6v6h-6z" fill="#6B4A3A"/><g class="bulb"><circle cx="-6" cy="-17" r="2.300" fill="#FFD27A"/><circle cx="5" cy="-5" r="2.300" fill="#E8596E"/><circle cx="-8" cy="-2" r="2.300" fill="#FFD27A"/><circle cy="-41" r="3.500" fill="#FFD27A"/></g></g>`;
-const HOUSE = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M10-34h6v14h-6z" fill="#6B4A3A"/><path d="M-18-18h36V6h-36z" fill="var(--house,#8C5A4B)"/><path d="M-24-16L0-38 24-16Z" fill="#fff"/><path d="M-12-11h9v9h-9zM4-11h9v9H4z" fill="var(--window,#FFD27A)"/></g>`;
-const GLOBE = () => `<svg viewBox="0 0 200 224" aria-hidden="true"><defs><clipPath id="gc"><circle cx="100" cy="96" r="82"/></clipPath></defs>
+const line = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = { back: line('M15 5l-7 7 7 7'), close: line('M6 6l12 12M18 6L6 18'), add: line('M10 11a4 4 0 100-8 4 4 0 000 8zM3 21c0-4 3-6.500 7-6.500 1.500 0 2.800.300 4 1M19 14v7M15.500 17.500h7'), plus: line('M12 5v14M5 12h14'),
+  people: line('M9 11a4 4 0 100-8 4 4 0 000 8zM2 20c0-4 3-6 7-6s7 2 7 6M16 3.500a4 4 0 010 7M18.500 14.500c2.200.800 3.500 2.700 3.500 5.500'), list: line('M5 4h14v17H5zM9 9h6M9 13h6M9 17h3M9 2v4M15 2v4'),
+  gear: line('M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5'), filter: line('M4 6h16M7 12h10M10 18h4'), edit: line('M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z') };
+const at = (x, y, s, body) => `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+const crown = c => `<path d="M-3-18h6V6h-6z" fill="#6B4A3A"/><g fill="${c}"><circle cx="-10" cy="-22" r="11"/><circle cx="10" cy="-22" r="11"/><circle cy="-33" r="12"/></g>`;
+const TREES = {
+  pine: `<path d="M0-40L10-24H6L15-11H8L19 3H-19L-8-11H-15L-6-24H-10Z" fill="var(--pine)"/><path d="M0-40L6-30Q0-27-6-30ZM-9-13Q0-8 9-13L15-11H-15Z" fill="var(--cap)"/><path d="M-3 3h6v6h-6z" fill="#6B4A3A"/><g class="bulb"><circle cx="-6" cy="-17" r="2.300" fill="#FFD27A"/><circle cx="5" cy="-5" r="2.300" fill="#E8596E"/><circle cx="-8" cy="-2" r="2.300" fill="#FFD27A"/><circle cy="-41" r="3.500" fill="#FFD27A"/></g>`,
+  blossom: crown('#F0A3BF') + '<g fill="#FBD3E0"><circle cx="-8" cy="-26" r="3.500"/><circle cx="7" cy="-34" r="4"/><circle cx="10" cy="-19" r="3"/></g>',
+  maple: crown('#D2702F') + '<g fill="#EBA04A"><circle cx="-8" cy="-27" r="4"/><circle cx="6" cy="-35" r="4"/><circle cx="12" cy="-19" r="3"/></g>',
+  palm: '<path d="M-3 6Q2-14 0-34h4Q8-12 4 6Z" fill="#8A6242"/><g fill="#3F8A5F"><path d="M2-34Q-12-46-24-32-10-38 2-31Z"/><path d="M2-34Q16-46 27-31 13-38 2-31Z"/><path d="M2-35Q-6-54-18-50-6-46 2-32Z"/><path d="M2-35Q10-54 21-49 10-46 2-32Z"/></g><circle cx="0" cy="-31" r="2.600" fill="#6B4A3A"/><circle cx="5" cy="-31" r="2.600" fill="#6B4A3A"/>'
+};
+const HOUSE = `<path d="M10-34h6v14h-6z" fill="#6B4A3A"/><path d="M-18-18h36V6h-36z" fill="var(--house)"/><path d="M-24-16L0-38 24-16Z" fill="var(--roof)"/><path d="M-12-11h9v9h-9zM4-11h9v9H4z" fill="var(--window)"/>`;
+const FALL_COLOUR = { snow: '#fff', petal: '#F09DBB', gold: '#E9A92F', fly: '#F5C842', leaf: '#D2702F' };
+const GLOBE = (scene = 'christmas') => { const s = SCENES[scene], tree = TREES[s.trees], cold = s.fall === 'snow'; return `<svg class="globe" viewBox="0 0 200 224" aria-hidden="true"><defs><clipPath id="gc"><circle cx="100" cy="96" r="82"/></clipPath></defs>
   <circle cx="100" cy="96" r="84" fill="#24405F"/><g clip-path="url(#gc)"><circle cx="140" cy="52" r="13" fill="#FFF1CC"/>
-  <path d="M0 128Q60 92 120 122T220 116V200H0Z" fill="#5C7C9E"/><path d="M0 146Q70 118 200 140V200H0Z" fill="#F4F8FB"/>${TREE(52, 136, .9)}${HOUSE(106, 132, 1)}${TREE(146, 134, .65)}
-  <g class="gsnow" fill="#fff">${Array.from({ length: 22 }, (_, i) => `<circle cx="${22 + (i * 47) % 158}" cy="${30 + (i * 31) % 70}" r="${1.6 + i % 3 * .7}" style="animation-delay:-${(i * .53).toFixed(2)}s"/>`).join('')}</g></g>
+  <path d="M0 128Q60 92 120 122T220 116V200H0Z" fill="${cold ? '#5C7C9E' : '#3F6B66'}"/><path d="M0 146Q70 118 200 140V200H0Z" fill="${cold ? '#F4F8FB' : scene === 'summer' ? '#EFDDB2' : '#8DB07C'}"/>${at(52, 136, .9, tree)}${at(106, 132, 1, HOUSE)}${at(146, 134, .65, tree)}
+  <g class="gsnow" fill="${FALL_COLOUR[s.fall]}">${Array.from({ length: 22 }, (_, i) => `<circle cx="${22 + (i * 47) % 158}" cy="${30 + (i * 31) % 70}" r="${1.6 + i % 3 * .7}" style="animation-delay:-${(i * .53).toFixed(2)}s"/>`).join('')}</g></g>
   <path d="M42 62Q56 34 84 26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/>
-  <path d="M50 168h100l14 36q2 10-8 10H44q-10 0-8-10Z" fill="#AE2F4A"/><path d="M44 184h112l4 9H40Z" fill="#FFD27A"/></svg>`;
-/* Passers-by. Every picture faces right. w = width in px, high = [min,max] px above the hills, ms = crossing time on a phone */
-const CAR = (x, c) => `<g transform="translate(${x})"><path d="M0 12h44v20H0z" fill="${c}"/><path d="M-2 8h48v5H-2z" fill="#fff"/><path d="M6 17h8v8H6zM18 17h8v8h-8zM30 17h8v8h-8z" fill="#FFD27A"/><path d="M44 29h7v2h-7z" fill="#46566A"/>${WHEEL(10)}${WHEEL(34)}</g>`;
+  <path d="M50 168h100l14 36q2 10-8 10H44q-10 0-8-10Z" fill="#AE2F4A"/><path d="M44 184h112l4 9H40Z" fill="#FFD27A"/></svg>`; };
+/* Passers-by. Every picture faces right. w = width in px, high = [min,max] px from the bottom of the picture, ms = crossing time on a phone, rise = px climbed */
 const WHEEL = x => `<g class="wheel"><circle cx="${x}" cy="34" r="5" fill="#2E3B4C"/><path d="M${x - 4} 34h8M${x} 30v8" stroke="#A9B8C8" stroke-width="1.200"/></g>`;
+const CAR = (x, c) => `<g transform="translate(${x})"><path d="M0 12h44v20H0z" fill="${c}"/><path d="M-2 8h48v5H-2z" fill="var(--roof)"/><path d="M6 17h8v8H6zM18 17h8v8h-8zM30 17h8v8h-8z" fill="#FFD27A"/><path d="M44 29h7v2h-7z" fill="#46566A"/>${WHEEL(10)}${WHEEL(34)}</g>`;
+const DEER = x => `<g transform="translate(${x})"><path d="M4 20q0-6 8-6h12l5-9 7 1 5 4-1 3-6 1-4 9H10Z" fill="#8C5A4B"/><path d="M8 24L0 35M12 25l-4 12M25 24l9 9M28 23l12 6" stroke="#8C5A4B" stroke-width="2.600" stroke-linecap="round"/><path d="M31 5l-3-8M29.500 0l-5-3M34 5l2-8M35 0l5-3" stroke="#B98A6A" stroke-width="1.600" stroke-linecap="round"/><circle cx="41" cy="10" r="2" fill="#E8596E"/></g>`;
+const GOOSE = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 8Q8 4 16 7L26 3l4 1-3 2-9 5Q8 14 0 8Z" fill="#5B5148"/><path class="flap slow" d="M6 7Q8-4 3-9 14-5 15 7Z" fill="#7A6E62"/></g>`;
 const PASSERS = {
-  train: { zh: '小火車', en: 'Train', w: 210, rail: true, ms: 13000, svg: () => `<svg viewBox="0 0 210 40">${CAR(2, '#3F6F8F')}${CAR(53, '#4C7A5B')}${CAR(104, '#A0622D')}<g transform="translate(155)"><path d="M0 4h20v28H0z" fill="#AE2F4A"/><path d="M-3 1h26v4H-3z" fill="#fff"/><path d="M5 10h10v9H5z" fill="#FFD27A"/><path d="M20 14h26q5 0 5 6v12H20z" fill="#AE2F4A"/><path d="M36 4h8l-2 10h-4z" fill="#2E3B4C"/><circle cx="50" cy="20" r="2.500" fill="#FFF1CC"/>${WHEEL(9)}${WHEEL(27)}${WHEEL(42)}<g fill="#fff"><circle class="puff" cx="40" cy="-1" r="5"/><circle class="puff" cx="40" cy="-1" r="5" style="animation-delay:-.6s"/><circle class="puff" cx="40" cy="-1" r="5" style="animation-delay:-1.2s"/></g></g></svg>` },
-  plane: { zh: '飛機', en: 'Plane', w: 92, high: [50, 130], ms: 9000, rise: 60, svg: () => `<svg viewBox="0 0 120 50"><path d="M8 4h13l15 18H16z" fill="#AE2F4A"/><path d="M12 22h76q22 1 28 10-8 7-28 7H34Q16 35 12 22Z" fill="#fff" stroke="#8CA0B5"/><path d="M98 25q9 1 13 5H98z" fill="#24405F"/><g fill="#5C7C9E">${[36, 45, 54, 63, 72, 81].map(x => `<circle cx="${x}" cy="28" r="1.800"/>`).join('')}</g><path d="M56 32h20L48 49h-9z" fill="#B9C8D8" stroke="#8CA0B5"/></svg>` },
-  paper: { zh: '紙飛機', en: 'Paper plane', w: 48, high: [40, 130], ms: 10000, bob: true, svg: () => `<svg viewBox="0 0 60 40"><path d="M2 4L58 18 20 24Z" fill="#fff" stroke="#8CA0B5" stroke-linejoin="round"/><path d="M58 18L20 24 24 37Z" fill="#B9C8D8" stroke="#8CA0B5" stroke-linejoin="round"/><path d="M58 18L28 25 24 37Z" fill="#E6EDF4" stroke="#8CA0B5" stroke-linejoin="round"/></svg>` },
-  balloon: { zh: '熱氣球', en: 'Balloon', w: 54, high: [30, 90], ms: 24000, bob: true, rise: 90, svg: () => `<svg viewBox="0 0 60 84"><path d="M30 2C12 2 2 15 2 29c0 15 14 24 20 34h16c6-10 20-19 20-34C58 15 48 2 30 2Z" fill="#AE2F4A"/><path d="M30 2C20 2 16 16 16 29s5 24 9 34h10c4-10 9-21 9-34S40 2 30 2Z" fill="#FFD27A"/><path d="M30 2c-4 0-6 14-6 27s3 24 4 34h4c1-10 4-21 4-34S34 2 30 2Z" fill="#AE2F4A"/><path d="M23 63l2 9M37 63l-2 9" stroke="#6B4A3A"/><path d="M23 71h14l-2 11H25z" fill="#8C5A4B"/></svg>` },
-  sleigh: { zh: '聖誕雪橇', en: 'Santa’s sleigh', w: 170, high: [50, 120], ms: 10000, bob: true, rise: 50, svg: () => { const deer = x => `<g transform="translate(${x})"><path d="M4 20q0-6 8-6h12l5-9 7 1 5 4-1 3-6 1-4 9H10Z" fill="#8C5A4B"/><path d="M8 24L0 35M12 25l-4 12M25 24l9 9M28 23l12 6" stroke="#8C5A4B" stroke-width="2.600" stroke-linecap="round"/><path d="M31 5l-3-8M29.500 0l-5-3M34 5l2-8M35 0l5-3" stroke="#B98A6A" stroke-width="1.600" stroke-linecap="round"/><circle cx="41" cy="10" r="2" fill="#E8596E"/></g>`; return `<svg viewBox="0 0 180 46"><path d="M50 22h80M92 18h40" stroke="#C99A3A" stroke-width="1.300"/><circle cx="14" cy="13" r="10" fill="#4C7A5B"/><path d="M27 24q0-13 9-13t9 13z" fill="#D2415A"/><circle cx="37" cy="7" r="5" fill="#F3CDB4"/><path d="M33 9q4 9 9 0l-1 7h-7z" fill="#fff"/><path d="M31 5q4-10 12-2l-7 1 5 2H31z" fill="#D2415A"/><path d="M2 16q4 4 10 5h28q8 0 12-7 3 18-10 22H14Q2 34 2 16Z" fill="#AE2F4A" stroke="#FFD27A" stroke-width="1.500"/><path d="M4 42h46q8 0 9-8M16 36v6M40 36v6" fill="none" stroke="#C99A3A" stroke-width="2" stroke-linecap="round"/>${deer(78)}${deer(130)}</svg>`; } }
+  train: { w: 176, high: [8, 8], ms: 12000, svg: `<svg viewBox="0 0 210 40">${CAR(2, '#3F6F8F')}${CAR(53, '#4C7A5B')}${CAR(104, '#A0622D')}<g transform="translate(155)"><path d="M0 4h20v28H0z" fill="#AE2F4A"/><path d="M-3 1h26v4H-3z" fill="var(--roof)"/><path d="M5 10h10v9H5z" fill="#FFD27A"/><path d="M20 14h26q5 0 5 6v12H20z" fill="#AE2F4A"/><path d="M36 4h8l-2 10h-4z" fill="#2E3B4C"/><circle cx="50" cy="20" r="2.500" fill="#FFF1CC"/>${WHEEL(9)}${WHEEL(27)}${WHEEL(42)}<g fill="#fff"><circle class="puff" cx="40" cy="-1" r="5"/><circle class="puff" cx="40" cy="-1" r="5" style="animation-delay:-.6s"/><circle class="puff" cx="40" cy="-1" r="5" style="animation-delay:-1.2s"/></g></g></svg>` },
+  plane: { w: 84, high: [70, 90], ms: 9000, rise: 26, svg: `<svg viewBox="0 0 120 50"><path d="M8 4h13l15 18H16z" fill="#AE2F4A"/><path d="M12 22h76q22 1 28 10-8 7-28 7H34Q16 35 12 22Z" fill="#fff" stroke="#8CA0B5"/><path d="M98 25q9 1 13 5H98z" fill="#24405F"/><g fill="#5C7C9E">${[36, 45, 54, 63, 72, 81].map(x => `<circle cx="${x}" cy="28" r="1.800"/>`).join('')}</g><path d="M56 32h20L48 49h-9z" fill="#B9C8D8" stroke="#8CA0B5"/></svg>` },
+  paper: { w: 44, high: [66, 90], ms: 10000, bob: 'bob', rise: 10, svg: '<svg viewBox="0 0 60 40"><path d="M2 4L58 18 20 24Z" fill="#fff" stroke="#8CA0B5" stroke-linejoin="round"/><path d="M58 18L20 24 24 37Z" fill="#B9C8D8" stroke="#8CA0B5" stroke-linejoin="round"/><path d="M58 18L28 25 24 37Z" fill="#E6EDF4" stroke="#8CA0B5" stroke-linejoin="round"/></svg>' },
+  balloon: { w: 44, high: [56, 64], ms: 24000, bob: 'bob', rise: 30, svg: '<svg viewBox="0 0 60 84"><path d="M30 2C12 2 2 15 2 29c0 15 14 24 20 34h16c6-10 20-19 20-34C58 15 48 2 30 2Z" fill="#AE2F4A"/><path d="M30 2C20 2 16 16 16 29s5 24 9 34h10c4-10 9-21 9-34S40 2 30 2Z" fill="#FFD27A"/><path d="M30 2c-4 0-6 14-6 27s3 24 4 34h4c1-10 4-21 4-34S34 2 30 2Z" fill="#AE2F4A"/><path d="M23 63l2 9M37 63l-2 9" stroke="#6B4A3A"/><path d="M23 71h14l-2 11H25z" fill="#8C5A4B"/></svg>' },
+  sleigh: { w: 150, high: [66, 76], ms: 10000, bob: 'bob', rise: 18, svg: `<svg viewBox="0 0 180 46"><path d="M50 22h80M92 18h40" stroke="#C99A3A" stroke-width="1.300"/><circle cx="14" cy="13" r="10" fill="#4C7A5B"/><path d="M27 24q0-13 9-13t9 13z" fill="#D2415A"/><circle cx="37" cy="7" r="5" fill="#F3CDB4"/><path d="M33 9q4 9 9 0l-1 7h-7z" fill="#fff"/><path d="M31 5q4-10 12-2l-7 1 5 2H31z" fill="#D2415A"/><path d="M2 16q4 4 10 5h28q8 0 12-7 3 18-10 22H14Q2 34 2 16Z" fill="#AE2F4A" stroke="#FFD27A" stroke-width="1.500"/><path d="M4 42h46q8 0 9-8M16 36v6M40 36v6" fill="none" stroke="#C99A3A" stroke-width="2" stroke-linecap="round"/>${DEER(78)}${DEER(130)}</svg>` },
+  bird: { w: 46, high: [74, 96], ms: 6500, bob: 'bob', rise: 16, svg: '<svg viewBox="0 0 60 36"><path d="M2 14L16 18 4 24 20 23Q34 28 46 20L56 18 46 14Q32 10 18 17Z" fill="#2F4A6B"/><path d="M24 22Q36 26 46 19L44 16Q32 16 24 22Z" fill="#F4E3D6"/><path class="flap" d="M22 17Q24 4 14-2 32 0 38 15Z" fill="#46668C"/><circle cx="46" cy="16.500" r="1.200" fill="#fff"/></svg>' },
+  butterfly: { w: 26, high: [48, 70], ms: 17000, bob: 'hop', rise: 20, svg: '<svg viewBox="0 0 40 34"><g class="flap"><path d="M20 26Q2 24 4 8 18 4 21 24Z" fill="#E8793A"/><path d="M21 26Q24 4 38 8 38 24 21 26Z" fill="#F2A33C"/><circle cx="11" cy="13" r="2.500" fill="#fff"/><circle cx="31" cy="13" r="2.500" fill="#fff"/></g><path d="M12 29L30 23" stroke="#3B2C28" stroke-width="3" stroke-linecap="round"/><path d="M30 23l6-5M30 23l7-1" stroke="#3B2C28"/></svg>' },
+  boat: { w: 58, high: [30, 34], ms: 19000, bob: 'bob', svg: '<svg viewBox="0 0 70 62"><path d="M33 2v44" stroke="#6B4A3A" stroke-width="2.500"/><path d="M36 4Q60 24 62 42H36Z" fill="#fff" stroke="#B9C8D8"/><path d="M30 10Q14 28 10 42h20Z" fill="#E8596E"/><path d="M4 46h62l-9 13H14Z" fill="#8C5A4B"/><path d="M4 46h62l-2 4H7z" fill="#FFD27A"/></svg>' },
+  whale: { w: 82, high: [18, 18], ms: 6500, dive: true, svg: '<svg viewBox="0 0 100 70"><path d="M66 18Q64 4 54 4M68 18Q70 2 82 6" fill="none" stroke="#CFEAF4" stroke-width="3.500" stroke-linecap="round"/><path d="M4 26Q12 22 16 32 20 22 28 24 26 36 20 40 32 28 54 22 92 16 96 44 96 64 62 64 16 66 14 40 4 36 4 26Z" fill="#2F5F86"/><path d="M96 46Q92 64 62 64 40 65 26 57 60 60 96 46Z" fill="#DCEAF2"/><circle cx="82" cy="38" r="2.600" fill="#0F2233"/></svg>' },
+  geese: { w: 118, high: [78, 96], ms: 13000, rise: 14, svg: `<svg viewBox="0 0 150 66">${GOOSE(112, 26)}${GOOSE(74, 14)}${GOOSE(76, 42)}${GOOSE(34, 4)}${GOOSE(38, 54)}</svg>` },
+  rabbit: { w: 40, high: [24, 24], ms: 9000, bob: 'hop', svg: '<svg viewBox="0 0 56 50"><g fill="#fff" stroke="#A9AECB" stroke-width="1.200"><path d="M36 18Q26 2 31 0 38 2 41 16Z"/><path d="M41 17Q36 0 41-1 47 3 46 17Z"/><circle cx="7" cy="34" r="5.500"/><path d="M8 40Q8 22 26 22 38 22 40 34L38 44H12Q8 44 8 40Z"/><circle cx="43" cy="25" r="10"/></g><circle cx="47" cy="23" r="1.700" fill="#3A2430"/><circle cx="53" cy="27" r="1.500" fill="#F09DBB"/><path d="M31 3Q33 8 38 15 36 6 31 3Z" fill="#F7C6D6"/></svg>' },
+  lantern: { w: 32, high: [44, 60], ms: 20000, bob: 'bob', rise: 60, svg: '<svg viewBox="0 0 44 56"><circle cx="22" cy="30" r="24" fill="#FFC860" opacity=".28"/><path d="M8 8Q22 0 36 8L32 46Q22 50 12 46Z" fill="#F0823C"/><path d="M14 10Q22 5 30 10L28 45Q22 47 16 45Z" fill="#FFC860"/><path d="M12 46Q22 50 32 46" fill="none" stroke="#A0522D" stroke-width="2"/></svg>' },
+  firework: { burst: true }
 };
 
 /* ═══ 5. SCENE ═══ */
-const isFestive = () => prefs.festive === 'on' || (prefs.festive === 'auto' && new Date().getMonth() === 11);
+/** Which scene to show on a date. Lunar dates come from the browser's Chinese calendar. */
+function sceneFor(date) {
+  let lm = 0, ld = 0;
+  try { for (const p of new Intl.DateTimeFormat('en-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(date)) { if (p.type === 'month') lm = /^\d+$/.test(p.value) ? +p.value : 0; if (p.type === 'day') ld = +p.value; } } catch {}
+  return Object.keys(SCENES).find(k => SCENES[k].when(date.getMonth() + 1, date.getDate(), lm, ld));
+}
+const sceneNow = () => prefs.scene === 'auto' ? sceneFor(new Date()) : prefs.scene;
+const bdayToday = () => people.filter(p => p.bday && daysToBday(p.bday) === 0);
+let painted = '';
+/** Applies colours, the picture and the falling things. Skips the work if nothing changed. */
 function paintScene() {
-  const dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && darkMq.matches);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.documentElement.lang = t('zh-Hant', 'en');
-  $('meta[name=theme-color]').content = dark ? '#101A2B' : '#E6EDF4';
-  document.body.classList.toggle('festive', isFestive());
-  $('#ground').setAttribute('aria-label', t('點一下雪地，看看誰會經過', 'Tap the snow to see who passes by'));
-  $('#snow').innerHTML = Array.from({ length: calm.matches ? 0 : SNOW[prefs.snow] ?? 0 }, () => {
-    const s = (2.5 + Math.random() * 4.5).toFixed(1);
-    return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.45 + Math.random() * .5).toFixed(2)};animation-duration:${(6 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 13).toFixed(1)}s;--drift:${((Math.random() - .5) * 70).toFixed(0)}px"></i>`;
+  const dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && darkMq.matches), name = sceneNow(), s = SCENES[name], cake = bdayToday().length > 0;
+  const key = [dark, name, cake, prefs.snow, prefs.lang, calm.matches].join(); if (key === painted) return; painted = key;
+  const root = document.documentElement;
+  root.dataset.theme = dark ? 'dark' : 'light'; root.dataset.scene = name; root.lang = t('zh-Hant', 'en');
+  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--sky1').trim();
+  const tree = TREES[s.trees];
+  const hang = cake ? Array.from({ length: 18 }, (_, i) => `<i class="flag" style="--c:${PARTY[i % 5]}"></i>`) : name === 'christmas' ? Array.from({ length: 26 }, (_, i) => `<i style="background:${['#FFC54D', '#E8596E', '#4FA67A', '#5A93D6'][i % 4]};animation-delay:-${(i * .37 % 1.8).toFixed(2)}s"></i>`)
+    : name === 'lunar' ? Array.from({ length: 9 }, (_, i) => `<i class="lan" style="animation-delay:-${(i * .5 % 1.8).toFixed(1)}s"></i>`) : [];
+  $('#scene').innerHTML = `<span class="orb"></span><svg class="hills" viewBox="0 0 400 74" preserveAspectRatio="none" aria-hidden="true">${name === 'summer' ? '<path d="M0 22H400V74H0Z" fill="var(--hill)"/><path d="M0 34q25-6 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#fff" opacity=".45" stroke-width="1.500"/><path d="M0 60Q120 40 230 54T400 46V74H0Z" fill="var(--bg)"/>' : '<path d="M0 34Q70 4 150 26T300 18 400 30V74H0Z" fill="var(--hill)"/><path d="M0 52Q100 32 210 46T400 42V74H0Z" fill="var(--bg)"/>'}</svg>
+    <span id="sky"></span><svg class="village" style="left:14px" viewBox="0 0 130 62" aria-hidden="true">${at(20, 50, 1, tree)}${at(66, 50, .95, HOUSE)}${at(108, 52, .7, tree)}</svg><svg class="village" style="right:14px" viewBox="0 0 74 62" aria-hidden="true">${at(20, 52, .7, tree)}${at(50, 50, 1.05, tree)}</svg><span class="rail"></span>${hang.length ? `<span id="hang">${hang.join('')}</span>` : ''}`;
+  passing = null;
+  $('#scene').setAttribute('aria-label', t('點一下風景，看看誰會經過', 'Tap the view to see who passes by'));
+  const fall = cake ? 'paper' : s.fall, n = calm.matches ? 0 : AMOUNT[prefs.snow] ?? 0;
+  $('#falling').innerHTML = Array.from({ length: fall === 'fly' ? Math.round(n * .7) : n }, () => {
+    const big = { snow: [3, 7], petal: [8, 13], leaf: [9, 15], gold: [4, 7], fly: [4, 6], paper: [6, 10] }[fall], z = rnd(...big).toFixed(1), c = fall === 'leaf' ? ['#D2702F', '#E0A038', '#B5472A'][Math.random() * 3 | 0] : PARTY[Math.random() * 5 | 0];
+    return `<i class="f-${fall}" style="--c:${c};--y:${rnd(5, 95).toFixed(0)}vh;left:${rnd(0, 100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${rnd(.55, 1).toFixed(2)};animation-duration:${rnd(7, 14).toFixed(1)}s;animation-delay:-${rnd(0, 14).toFixed(1)}s;--drift:${rnd(-45, 45).toFixed(0)}px"></i>`;
   }).join('');
 }
-let passing = null, lastPass = '', passTimer = 0;
-/** Sends one passer-by across the screen. kind is optional. */
-function passBy(kind) {
-  if (passing || calm.matches || document.hidden) return;
-  if (!PASSERS[kind]) {
-    const pool = Object.keys(PASSERS).filter(k => k !== lastPass && (k !== 'sleigh' || isFestive()));
-    kind = pool[Math.floor(Math.random() * pool.length)];
+/** Throws a ring of dots from a point. Used for fireworks and for "saved". */
+function burst(host, x, y, colours, n = 14, far = 46, ms = 1100) {
+  if (calm.matches) return;
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('span'), a = i / n * 6.283, r = far * rnd(.75, 1.1); d.className = 'dot';
+    d.style.cssText = `left:${x}px;top:${y}px;background:${colours[i % colours.length]}`; host.append(d);
+    d.animate([{ transform: 'scale(.4)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px)`, opacity: 1, offset: .6 }, { transform: `translate(${Math.cos(a) * r * 1.1}px, ${Math.sin(a) * r + 16}px) scale(.3)`, opacity: 0 }], { duration: ms, easing: 'cubic-bezier(.15,.7,.4,1)' }).onfinish = () => d.remove();
   }
+}
+let passing = null, lastPass = '', passTimer = 0;
+/** Sends one passer-by across the picture. kind is optional. */
+function passBy(kind) {
+  const sky = $('#sky');
+  if (passing || calm.matches || document.hidden || !sky || !document.body.classList.contains('tabs-on')) return;
+  if (!PASSERS[kind]) { const all = SCENES[sceneNow()].pass, pool = all.filter(k => k !== lastPass); kind = (pool.length ? pool : all)[Math.random() * (pool.length || all.length) | 0]; }
   lastPass = kind;
-  const a = PASSERS[kind], W = innerWidth, el = document.createElement('div');
-  el.className = 'fly' + (a.bob ? ' bob' : ''); el.dataset.kind = kind; el.style.width = a.w + 'px';
-  el.style.bottom = a.rail ? 'calc(12px + var(--sb))' : `calc(var(--ground) + ${Math.round(a.high[0] + Math.random() * (a.high[1] - a.high[0]))}px)`;
-  el.innerHTML = a.svg(); $('#sky').append(el); passing = el;
-  const an = el.animate([{ transform: `translate(${-a.w - 10}px, 0)` }, { transform: `translate(${W + 40}px, ${-(a.rise || 0)}px)` }], { duration: a.ms * Math.min(2, Math.max(1, W / 420)), fill: 'both' });
-  an.onfinish = an.oncancel = () => { el.remove(); passing = null; };
+  const a = PASSERS[kind], W = innerWidth;
+  if (a.burst) { for (let i = 0; i < 4; i++) setTimeout(() => burst(sky, rnd(.15, .85) * W, rnd(45, 95), [PARTY[Math.random() * 5 | 0], '#FFE3A0'], 16, rnd(28, 44), 1500), i * 420); return; }
+  const el = document.createElement('div');
+  el.className = 'fly ' + (a.bob || ''); el.dataset.kind = kind; el.style.width = a.w + 'px'; el.style.bottom = Math.round(rnd(...a.high)) + 'px';
+  el.innerHTML = a.svg; sky.append(el); passing = el;
+  const x = rnd(.35, .55) * W;
+  const frames = a.dive ? [{ transform: `translate(${x - 70}px, 80px) rotate(-28deg)` }, { transform: `translate(${x - 15}px, -14px) rotate(-10deg)`, offset: .4 }, { transform: `translate(${x + 25}px, -10px) rotate(10deg)`, offset: .6 }, { transform: `translate(${x + 80}px, 80px) rotate(34deg)` }]
+    : [{ transform: `translate(${-a.w - 10}px, 0)` }, { transform: `translate(${W + 40}px, ${-(a.rise || 0)}px)` }];
+  const an = el.animate(frames, { duration: a.dive ? a.ms : a.ms * Math.min(2, Math.max(1, W / 420)), fill: 'both', easing: a.dive ? 'ease-in-out' : 'linear' });
+  an.onfinish = an.oncancel = () => { el.remove(); if (passing === el) passing = null; };
 }
 function schedule(first) {
   clearTimeout(passTimer);
-  if (prefs.pass === 'off') return;
-  passTimer = setTimeout(() => { passBy(prefs.pass); schedule(); }, first || (PASS_EVERY[0] + Math.random() * (PASS_EVERY[1] - PASS_EVERY[0])) * 1000);
-}
-function buildScene() {
-  $('#ground').innerHTML = `<svg class="hills" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q70 2 150 18T300 14 400 20V54H0Z" fill="var(--hill-back)"/><path d="M0 32Q100 16 210 28T400 26V54H0Z" fill="var(--hill)" stroke="var(--hill-edge)"/></svg>
-    <svg class="village" style="left:14px" viewBox="0 0 130 50" aria-hidden="true">${TREE(20, 38, .85)}${HOUSE(62, 38, .85)}${TREE(100, 40, .6)}</svg><svg class="village" style="right:18px" viewBox="0 0 70 50" aria-hidden="true">${TREE(20, 40, .6)}${TREE(46, 38, .9)}</svg><span class="rail"></span>`;
-  $('#lights').innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="background:${['#FFD27A', '#E8596E', '#6FC08E', '#8FC1EC'][i % 4]};animation-delay:-${(i * .37 % 1.8).toFixed(2)}s"></i>`).join('');
+  if (prefs.pass !== 'off') passTimer = setTimeout(() => { paintScene(); passBy(); schedule(); }, first || rnd(...PASS_EVERY) * 1000);
 }
 
 /* ═══ 6. SCREENS ═══ */
@@ -310,143 +444,205 @@ const ava = (p, cls = '') => { let n = 0; for (const ch of p.id) n = (n * 31 + c
 const fullName = p => h(callName(p)) + (p.nick && p.name ? ` <small>${h(p.name)}</small>` : '');
 const light = s => s ? `<span class="st ${s}">${word(STATUS, s)}</span>` : '';
 const chip = (act, v, label, on) => `<button type="button" class="chip" data-act="${act}" data-v="${h(v)}" aria-pressed="${!!on}">${h(label)}</button>`;
-const topBar = (title, right = '') => `<div class="bar inner"><button class="icon" data-act="back" aria-label="${t('返回', 'Back')}">${I.back}</button><h1>${title}</h1>${right}</div>`;
-const logCard = (l, withNames = true) => `<button class="card" data-go="#/log/${h(l.id)}"><span class="logtop"><b>${word(KINDS, l.kind)}${l.place ? ' · ' + h(l.place) : ''}</b><span>${h(showDay(l.date))}</span></span>${l.note ? `<span class="wrap" style="display:block;margin-top:6px">${h(l.note)}</span>` : ''}${withNames ? `<span class="withs">${l.who.map(person).filter(Boolean).map(p => `<span>${ava(p, 'mini')}${h(callName(p))}</span>`).join('')}</span>` : ''}</button>`;
+const topBar = (title, right = '', icon = 'back') => `<div class="bar"><button type="button" class="icon" data-act="back" aria-label="${icon === 'back' ? t('返回', 'Back') : t('關閉', 'Close')}">${I[icon]}</button><h1 tabindex="-1">${title}</h1>${right}</div>`;
+const tabHead = (title, sub, right = '') => `<div class="tophead"><div><h1 tabindex="-1">${title}</h1><p>${sub}</p></div>${right}</div>`;
+const kindPic = k => KINDS.find(x => x[0] === k)[3];
+const logCard = (l, withNames = true) => `<button class="card log" data-go="#/log/${h(l.id)}"><span class="pic" aria-hidden="true">${kindPic(l.kind)}</span><span class="body"><span class="logtop"><b>${word(KINDS, l.kind)}${l.place ? ' · ' + h(l.place) : ''}</b><span>${h(showDay(l.date))}</span></span>${l.note ? `<span class="wrap block" style="margin-top:4px">${h(l.note)}</span>` : ''}${withNames ? `<span class="withs">${l.who.map(person).filter(Boolean).map(p => `<span>${ava(p, 'mini')}${h(callName(p))}</span>`).join('')}</span>` : ''}</span></button>`;
 const view = { q: '', group: '', status: '', tag: '', logq: '' };   // filters, kept while the app is open
 let draft = null, dirty = false;
 
+const SORTS = [['recent', '最近見面', 'Seen recently'], ['long', '最久沒見', 'Longest since'], ['name', '名字', 'Name']];
 function homeList() {
   const seen = lastSeen(), q = view.q.trim().toLowerCase();
-  const list = data.people.filter(p => (!view.group || p.group === view.group) && (!view.status || p.status === view.status) && (!view.tag || p.tags.includes(view.tag)) &&
+  const list = people.filter(p => (!view.group || p.group === view.group) && (!view.status || p.status === view.status) && (!view.tag || p.tags.includes(view.tag)) &&
     (!q || [p.name, p.nick, p.where, p.met, p.likes, p.notes, ...p.tags, ...p.tags.map(tagWord)].join('\n').toLowerCase().includes(q)));
   const when = p => seen[p.id] || '';
   list.sort(prefs.sort === 'name' ? (a, b) => callName(a).localeCompare(callName(b), t('zh-TW', 'en'))
     : prefs.sort === 'long' ? (a, b) => when(a).localeCompare(when(b)) || a.made - b.made
     : (a, b) => when(b).localeCompare(when(a)) || b.made - a.made);
   return list.map(p => `<button class="card person" data-go="#/p/${h(p.id)}">${ava(p)}<span class="body"><span class="name">${fullName(p)}</span>
-    <span class="sub wrap" style="display:block">${h([word(GROUPS, p.group), p.where].filter(Boolean).join(' · '))}</span>
-    <span class="sub" style="display:block">${seen[p.id] ? t('上次：', 'Last: ') + h(ago(seen[p.id])) : t('還沒有紀錄', 'No logs yet')}</span></span>${light(p.status)}</button>`).join('')
-    || `<p class="sub" style="padding:16px 0">${t('找不到符合的人。換個關鍵字，或清除篩選。', 'No one matches. Try another word or clear the filters.')}</p>`;
+    <span class="sub wrap block">${h([p.where || word(GROUPS, p.group), seen[p.id] ? ago(seen[p.id]) : t('還沒有紀錄', 'No logs yet')].join(' · '))}</span></span>${light(p.status)}</button>`).join('')
+    || `<div class="empty"><p>${t('找不到符合的人。', 'No one matches.')}</p><button class="btn" data-act="clear">${t('清除搜尋和篩選', 'Clear search and filters')}</button></div>`;
 }
+const filterCount = () => !!view.status + !!view.tag;
+const filterBtn = () => `${I.filter}${filterCount() ? `<span class="badge">${filterCount()}</span>` : ''}`;
+function filterSheet() {
+  const tags = [...new Set(people.flatMap(p => p.tags))];
+  return `<h2 style="margin-top:0">${t('排序', 'Sort by')}</h2><div class="chips">${SORTS.map(o => chip('sort', o[0], t(o[1], o[2]), prefs.sort === o[0])).join('')}</div>
+    <h2>${t('相處燈號', 'How it feels')}</h2><div class="chips">${STATUS.map(s => chip('fstatus', s[0], t(s[1], s[2]), view.status === s[0])).join('')}</div>
+    ${tags.length ? `<h2>${t('標籤', 'Tags')}</h2><div class="chips">${tags.map(x => chip('ftag', x, '#' + tagWord(x), view.tag === x)).join('')}</div>` : ''}
+    <div class="btns" style="margin-top:22px"><button class="btn" data-act="clear">${t('全部清除', 'Clear all')}</button><button class="btn main" data-act="closesheet">${t('看結果', 'Show results')}</button></div>`;
+}
+/** The strip under the search box: birthdays, a memory from this day, people not seen for a while. */
+function nudges() {
+  const seen = lastSeen(), today = isoDay(), out = [];
+  for (const p of people.filter(p => p.bday && daysToBday(p.bday) <= 21).sort((a, b) => daysToBday(a.bday) - daysToBday(b.bday))) { const n = daysToBday(p.bday); out.push(['#/p/' + p.id, '🎂', callName(p), n ? t(n + ' 天後生日', n === 1 ? 'birthday tomorrow' : 'birthday in ' + n + ' days') : t('今天生日！', 'birthday today!')]); }
+  for (const l of logs.filter(l => l.date.slice(5) === today.slice(5) && l.date < today).sort(byNew).slice(0, 2)) out.push(['#/log/' + l.id, kindPic(l.kind), t(`${daysYears(l.date)} 年前的今天`, `${daysYears(l.date)} year${daysYears(l.date) === 1 ? '' : 's'} ago today`), l.who.map(person).filter(Boolean).map(callName).join(t('、', ', '))]);
+  for (const p of people.filter(p => seen[p.id] && daysSince(seen[p.id]) >= 60).sort((a, b) => seen[a.id].localeCompare(seen[b.id])).slice(0, 3)) out.push(['#/p/' + p.id, '👋', callName(p), t('好久不見 · ', 'last seen ') + ago(seen[p.id])]);
+  return out.length ? `<div class="chips scroll" style="margin-bottom:10px">${out.map(o => `<button class="chip" data-go="${h(o[0])}">${o[1]} <b>${h(o[2])}</b> ${h(o[3])}</button>`).join('')}</div>` : '';
+}
+const daysYears = iso => new Date().getFullYear() - +iso.slice(0, 4);
 const logList = () => {
-  const q = view.logq.trim().toLowerCase();
-  return data.logs.filter(l => !q || [l.place, l.note, word(KINDS, l.kind), ...l.who.map(person).filter(Boolean).flatMap(p => [p.name, p.nick])].join('\n').toLowerCase().includes(q)).sort(byNew).map(l => logCard(l)).join('')
-    || `<p class="sub">${data.logs.length ? t('找不到符合的紀錄。', 'No logs match.') : t('還沒有紀錄。', 'No logs yet.')}</p>`;
+  const q = view.logq.trim().toLowerCase(); let month = '';
+  return logs.filter(l => !q || [l.place, l.note, word(KINDS, l.kind), ...l.who.map(person).filter(Boolean).flatMap(p => [p.name, p.nick])].join('\n').toLowerCase().includes(q)).sort(byNew)
+    .map(l => { const m = l.date.slice(0, 7), head = m === month ? '' : `<h2>${h(showMonth(l.date))}</h2>`; month = m; return head + logCard(l); }).join('') || `<p class="sub" style="padding:12px 0">${t('找不到符合的回憶。', 'No moments match.')}</p>`;
 };
 const pickList = () => {
-  const q = (draft.q || '').trim(), ql = q.toLowerCase(), seen = lastSeen(), pool = [...draft.fresh, ...data.people];
+  const q = (draft.q || '').trim(), ql = q.toLowerCase(), seen = lastSeen(), pool = [...draft.fresh, ...people];
   const hits = pool.filter(p => draft.who.includes(p.id) || !ql || (p.name + '\n' + p.nick).toLowerCase().includes(ql))
     .sort((a, b) => draft.who.includes(b.id) - draft.who.includes(a.id) || (seen[b.id] || '').localeCompare(seen[a.id] || ''));
   const exact = pool.some(p => [p.name, p.nick].some(n => n.toLowerCase() === ql));
-  return hits.slice(0, Math.max(24, draft.who.length)).map(p => chip('who', p.id, callName(p), draft.who.includes(p.id))).join('') + (q && !exact ? `<button type="button" class="chip" data-act="fresh">${t('＋ 新增', '+ Add')} ${h(q)}</button>` : '');
+  return hits.slice(0, Math.max(12, draft.who.length)).map(p => chip('who', p.id, callName(p), draft.who.includes(p.id))).join('') + (q && !exact ? `<button type="button" class="chip" data-act="fresh">${t('＋ 新增', '+ Add')} ${h(q)}</button>` : '');
 };
 const tagChips = () => allTags(draft.tags).map(x => chip('tag', x, tagWord(x), draft.tags.includes(x))).join('');
+const dayChips = () => [[isoDay(), t('今天', 'Today')], [daysBack(1), t('昨天', 'Yesterday')]].map(d => chip('day', d[0], d[1], draft.date === d[0])).join('');
 const text = (k, label, v, ph = '', max = 200) => `<label class="field"><span>${label}</span><input type="text" data-f="${k}" value="${h(v)}" placeholder="${h(ph)}" maxlength="${max}" autocomplete="off"></label>`;
 const area = (k, label, v, ph = '') => `<label class="field"><span>${label}</span><textarea data-f="${k}" placeholder="${h(ph)}" maxlength="5000">${h(v)}</textarea></label>`;
 const setRow = (k, label, opts, hint = '') => `<div class="field" role="group" aria-label="${h(label)}"><span class="label">${label}</span><div class="chips">${opts.map(o => `<button class="chip" data-act="set" data-k="${k}" data-v="${o[0]}" aria-pressed="${prefs[k] === o[0]}">${o[1]}</button>`).join('')}</div>${hint ? `<p class="sub" style="margin-top:6px">${hint}</p>` : ''}</div>`;
+const saveBtn = () => `<button class="btn main slim">${t('儲存', 'Save')}</button>`;
+const iosInstall = () => navigator.standalone === false ? `<div class="note">${t('先加入主畫面再開始：點 Safari 的「分享」→「加入主畫面」，再從主畫面打開。兩邊的資料是分開的。', 'Before you start: in Safari tap Share → Add to Home Screen, then open it from there. The two keep separate data.')}</div>` : '';
+/** An unfinished form from last time (app was closed or crashed), if it still makes sense. */
+const savedDraft = () => { const d = readKey('ml-draft'); return d && typeof d.hash === 'string' && d.draft && Array.isArray(d.draft.type === 'log' ? d.draft.who : d.draft.tags) ? d : null; };
+const resume = fresh => { const d = savedDraft(); if (d?.hash === location.hash && d.draft.type === fresh.type) { dirty = true; return { ...fresh, ...d.draft }; } return fresh; };
 
 const screens = {
   home() {
-    const top = `<div class="bar"><h1>Memory Log</h1><button class="icon" data-go="#/new" aria-label="${t('新增朋友', 'Add a person')}">${I.add}</button><button class="icon" data-go="#/logs" aria-label="${t('所有紀錄', 'All logs')}">${I.list}</button><button class="icon" data-go="#/settings" aria-label="${t('設定', 'Settings')}">${I.gear}</button></div>`;
-    if (!data.people.length) return top + `<div class="empty">${GLOBE()}<p style="margin-top:16px">${t('把身邊的人和一起發生的小事留下來。先從一個人開始。', 'Keep the people around you, and the small things you did together. Start with one person.')}</p><button class="btn main" data-go="#/new">${t('新增第一個人', 'Add your first person')}</button></div>`;
-    const soon = data.people.filter(p => p.bday && daysToBday(p.bday) <= 30).sort((a, b) => daysToBday(a.bday) - daysToBday(b.bday));
-    const tags = [...new Set(data.people.flatMap(p => p.tags))]; if (view.tag && !tags.includes(view.tag)) view.tag = '';
-    return top + (prefs.changes >= 15 ? `<div class="note">${t('有新的內容還沒備份。資料只存在這台裝置上。', 'You have changes that aren’t backed up. Your data is only on this device.')}<br><button class="btn" data-act="export">${t('現在備份', 'Back up now')}</button></div>` : '')
-      + (soon.length ? `<h2 style="margin-top:0">${t('快到的生日', 'Birthdays coming up')}</h2><div class="chips scroll">${soon.map(p => { const n = daysToBday(p.bday); return `<button class="chip" data-go="#/p/${h(p.id)}"><b>${h(callName(p))}</b> ${h(showBday(p.bday))} · ${n ? t(n + ' 天後', n === 1 ? 'tomorrow' : 'in ' + n + ' days') : t('就是今天', 'today')}</button>`; }).join('')}</div><div style="height:16px"></div>` : '')
-      + `<input type="search" id="q" value="${h(view.q)}" placeholder="${t('搜尋名字、公司、筆記', 'Search names, places, notes')}" aria-label="${t('搜尋', 'Search')}">
-      <div class="filters"><div class="chips scroll">${GROUPS.map(g => chip('fgroup', g[0], t(g[1], g[2]), view.group === g[0])).join('')}${STATUS.map(s => chip('fstatus', s[0], t(s[1], s[2]), view.status === s[0])).join('')}</div>
-      ${tags.length ? `<div class="chips scroll">${tags.map(x => chip('ftag', x, '#' + tagWord(x), view.tag === x)).join('')}</div>` : ''}
-      <select id="sort" aria-label="${t('排序', 'Sort')}">${[['recent', t('最近見面的在前', 'Seen most recently first')], ['long', t('最久沒見的在前', 'Longest since last seen first')], ['name', t('依名字', 'By name')]].map(o => `<option value="${o[0]}"${prefs.sort === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div>
-      <div id="list">${homeList()}</div><button class="fab" data-go="#/log">${t('記一筆', 'New log')}</button>`;
+    const add = `<button class="icon" data-go="#/new" aria-label="${t('新增朋友', 'Add a person')}">${I.add}</button>`, cake = bdayToday();
+    const head = tabHead('Memory Log', cake.length ? h(t(`今天是${cake.map(callName).join('、')}的生日`, `It’s ${cake.map(callName).join(', ')}’s birthday`)) : h(showDate(new Date(), { month: 'long', day: 'numeric', weekday: 'long' })), people.length ? add : '');
+    const d = savedDraft(), unfinished = d ? `<div class="note">${t('上次有一筆還沒寫完。', 'You have something unfinished from last time.')}<div class="btns"><button class="btn" data-act="dropdraft">${t('不要了', 'Discard')}</button><button class="btn main" data-go="${h(d.hash)}">${t('繼續寫', 'Continue')}</button></div></div>` : '';
+    if (!people.length) return head + iosInstall() + unfinished + `<div class="empty">${GLOBE(sceneNow())}<p>${t('把身邊的人，和一起發生的小事留下來。', 'Keep the people around you, and the small things you did together.')}</p><button class="btn main" data-go="#/new">${t('新增第一個人', 'Add your first person')}</button></div>`;
+    const late = prefs.changes && (prefs.changes >= 15 || Date.now() - prefs.backed > 30 * 864e5);
+    const groups = GROUPS.filter(g => people.some(p => p.group === g[0])); if (view.group && !groups.some(g => g[0] === view.group)) view.group = '';
+    if (view.tag && !people.some(p => p.tags.includes(view.tag))) view.tag = '';
+    return head + unfinished + nudges()
+      + `<div class="row"><input type="search" id="q" value="${h(view.q)}" placeholder="${t('搜尋名字、公司、筆記', 'Search names, places, notes')}" aria-label="${t('搜尋', 'Search')}"><button class="icon" id="filterbtn" data-act="filters" style="width:48px;height:48px" aria-label="${t('排序和篩選', 'Sort and filter')}">${filterBtn()}</button></div>
+      ${groups.length > 1 ? `<div class="chips scroll" style="margin-top:8px">${groups.map(g => chip('fgroup', g[0], t(g[1], g[2]), view.group === g[0])).join('')}</div>` : ''}
+      <div id="list" style="margin-top:12px">${homeList()}</div>
+      ${late ? `<div class="note">${t('有新的內容還沒備份。換手機或手機遺失時，只有備份檔救得回來。', 'You have changes that aren’t backed up. If the phone is lost, only a backup file can bring them back.')}<div class="btns"><button class="btn" data-act="export">${t('現在備份', 'Back up now')}</button></div></div>` : ''}`;
   },
   person(id) {
     const p = person(id); if (!p) return missing();
-    const logs = logsOf(id), facts = [[t('關係', 'Group'), word(GROUPS, p.group)], [t('公司／部門', 'Company / team'), p.where], [t('怎麼認識', 'How we met'), p.met], [t('生日', 'Birthday'), p.bday && showBday(p.bday)], [t('喜好', 'Likes'), p.likes]].filter(f => f[1]);
-    return topBar('', `<button class="icon" data-go="#/p/${h(id)}/edit" aria-label="${t('編輯', 'Edit')}">${I.edit}</button>`)
+    const list = logsOf(id), facts = [[t('關係', 'Group'), word(GROUPS, p.group)], [t('公司／部門', 'Company / team'), p.where], [t('怎麼認識', 'How we met'), p.met], [t('生日', 'Birthday'), p.bday && showBday(p.bday)], [t('喜好', 'Likes'), p.likes]].filter(f => f[1]);
+    return topBar('', `<button class="btn slim" data-go="#/p/${h(id)}/edit">${t('編輯', 'Edit')}</button>`)
       + `<div class="person" style="margin-bottom:16px">${ava(p, 'big')}<div class="body"><h1 class="wrap">${h(callName(p))}</h1>${p.nick && p.name ? `<div class="sub wrap">${h(p.name)}</div>` : ''}${light(p.status)}</div></div>
+      <button class="btn main wide" style="margin-bottom:12px" data-go="#/log/with/${h(id)}">${h(t(`記一筆和${callName(p)}的事`, `Log a moment with ${callName(p)}`))}</button>
       <div class="card"><dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${h(f[1])}</dd>`).join('')}</dl>${p.tags.length ? `<div class="tags" style="margin-top:10px">${p.tags.map(x => `<span>#${h(tagWord(x))}</span>`).join('')}</div>` : ''}</div>
       ${p.notes ? `<h2>${t('筆記', 'Notes')}</h2><div class="card wrap">${h(p.notes)}</div>` : ''}
-      <h2>${t(`一起的紀錄（${logs.length}）`, `Logs together (${logs.length})`)}</h2>${logs.map(l => logCard(l, l.who.length > 1)).join('') || `<p class="sub">${t('還沒有紀錄。下次見面後記一筆吧。', 'No logs yet. Add one after you next meet.')}</p>`}
-      <button class="fab" data-go="#/log/with/${h(id)}">${t('記一筆', 'New log')}</button>`;
+      <h2>${list.length ? t(`一起的回憶：${list.length} 次，最近是${ago(list[0].date)}`, `Moments together: ${list.length}, latest ${ago(list[0].date)}`) : t('一起的回憶', 'Moments together')}</h2>${list.map(l => logCard(l, l.who.length > 1)).join('') || `<p class="sub">${t('還沒有紀錄。', 'Nothing logged yet.')}</p>`}`;
   },
   editPerson(id) {
     const old = id && person(id); if (id && !old) return missing();
-    draft = old ? { ...old, tags: [...old.tags] } : { id: newId(), name: '', nick: '', group: 'work', status: '', where: '', met: '', likes: '', bday: '', notes: '', tags: [], made: Date.now() };
-    draft.type = 'person'; [draft.bm, draft.bd] = draft.bday ? draft.bday.split('-') : ['', ''];
+    draft = old ? { ...old, tags: [...old.tags] } : { id: newId(), name: '', nick: '', group: 'work', status: '', where: '', met: '', likes: '', bday: '', notes: '', tags: [], made: Date.now(), gone: 0 };
+    draft.type = 'person'; [draft.bm, draft.bd] = draft.bday ? draft.bday.split('-') : ['', '']; draft = resume(draft);
     const opts = (n, v, none) => `<option value="">${none}</option>` + Array.from({ length: n }, (_, i) => pad(i + 1)).map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${+x}</option>`).join('');
-    return topBar(old ? t('編輯', 'Edit') : t('新增朋友', 'Add a person'))
-      + `<form><div class="two">${text('nick', t('暱稱', 'Nickname'), draft.nick, t('平常怎麼叫', 'What you call them'), 80)}${text('name', t('名字', 'Full name'), draft.name, '', 80)}</div>
+    return `<form>${topBar(old ? t('編輯', 'Edit') : t('新增朋友', 'Add a person'), saveBtn(), 'close')}<div class="err" role="alert"></div>
+      <div class="two">${text('nick', t('暱稱', 'Nickname'), draft.nick, t('平常怎麼叫', 'What you call them'), 80)}${text('name', t('名字', 'Full name'), draft.name, '', 80)}</div>
       <div class="field"><span class="label">${t('關係', 'Group')}</span><div class="chips">${GROUPS.map(g => chip('group', g[0], t(g[1], g[2]), draft.group === g[0])).join('')}</div></div>
       <div class="field"><span class="label">${t('相處燈號', 'How it feels')}</span><div class="chips">${STATUS.map(s => `<button type="button" class="chip" data-act="status" data-v="${s[0]}" aria-pressed="${draft.status === s[0]}"><span class="st ${s[0]}">${t(s[1], s[2])}</span></button>`).join('')}</div></div>
-      ${text('where', t('公司／部門', 'Company / team'), draft.where)}${text('met', t('怎麼認識', 'How we met'), draft.met, '', 300)}
+      ${area('notes', t('筆記', 'Notes'), draft.notes)}
+      <details${old || dirty ? ' open' : ''}><summary>${t('更多：生日、公司、喜好、標籤', 'More: birthday, company, likes, tags')}</summary>
       <div class="field"><span class="label">${t('生日', 'Birthday')}</span><div class="two"><select data-f="bm" aria-label="${t('月', 'Month')}">${opts(12, draft.bm, t('月', 'Month'))}</select><select data-f="bd" aria-label="${t('日', 'Day')}">${opts(31, draft.bd, t('日', 'Day'))}</select></div></div>
-      ${text('likes', t('喜好', 'Likes'), draft.likes, t('例：無糖綠茶、怕辣', 'e.g. oat latte, no spicy food'), 500)}
-      <div class="field"><span class="label">${t('標籤', 'Tags')}</span><div class="chips" id="tags">${tagChips()}</div><div class="row" style="margin-top:8px"><input type="text" id="newtag" maxlength="30" placeholder="${t('自訂標籤', 'Your own tag')}" aria-label="${t('自訂標籤', 'Your own tag')}"><button type="button" class="btn" data-act="addtag">${t('加入', 'Add')}</button></div></div>
-      ${area('notes', t('筆記', 'Notes'), draft.notes)}<div class="err" role="alert"></div><button class="btn main wide">${t('儲存', 'Save')}</button></form>
-      ${old ? `<button class="btn danger wide" style="margin-top:10px" data-act="delperson">${t('刪除這個人', 'Delete this person')}</button>` : ''}`;
+      ${text('where', t('公司／部門', 'Company / team'), draft.where)}${text('met', t('怎麼認識', 'How we met'), draft.met, '', 300)}${text('likes', t('喜好', 'Likes'), draft.likes, t('例：無糖綠茶、怕辣', 'e.g. oat latte, no spicy food'), 500)}
+      <div class="field"><span class="label">${t('標籤', 'Tags')}</span><div class="chips" id="tags">${tagChips()}</div><div class="row" style="margin-top:8px"><input type="text" id="newtag" maxlength="30" placeholder="${t('自訂標籤', 'Your own tag')}" aria-label="${t('自訂標籤', 'Your own tag')}"><button type="button" class="btn" data-act="addtag">${t('加入', 'Add')}</button></div></div></details></form>
+      ${old ? `<button class="btn danger wide" data-act="delperson">${t('刪除這個人', 'Delete this person')}</button>` : ''}`;
   },
   editLog(id, withId) {
-    const old = id && data.logs.find(l => l.id === id); if (id && !old) return missing();
-    draft = old ? { ...old, who: [...old.who] } : { id: newId(), date: isoDay(), who: person(withId) ? [withId] : [], kind: 'chat', place: '', note: '', made: Date.now() };
-    draft.type = 'log'; draft.fresh = []; draft.q = '';
-    return topBar(old ? t('編輯紀錄', 'Edit log') : t('記一筆', 'New log'))
-      + `<form><div class="field"><span class="label">${t('和誰', 'With')}</span><input type="text" id="whoq" autocomplete="off" maxlength="80" placeholder="${t('輸入名字，找人或新增', 'Type a name to find or add')}" aria-label="${t('找人', 'Find a person')}"><div class="chips" id="who" style="margin-top:8px">${pickList()}</div></div>
-      <label class="field"><span>${t('日期', 'Date')}</span><input type="date" data-f="date" value="${h(draft.date)}" required></label>
-      <div class="field"><span class="label">${t('做了什麼', 'What')}</span><div class="chips">${KINDS.map(k => chip('kind', k[0], t(k[1], k[2]), draft.kind === k[0])).join('')}</div></div>
-      ${text('place', t('地點', 'Place'), draft.place)}${area('note', t('想記住的事', 'What to remember'), draft.note)}
-      <div class="err" role="alert"></div><button class="btn main wide">${t('儲存', 'Save')}</button></form>
-      ${old ? `<button class="btn danger wide" style="margin-top:10px" data-act="dellog">${t('刪除這筆紀錄', 'Delete this log')}</button>` : ''}`;
+    const old = id && logs.find(l => l.id === id); if (id && !old) return missing();
+    draft = old ? { ...old, who: [...old.who] } : { id: newId(), date: isoDay(), who: person(withId) ? [withId] : [], kind: 'chat', place: '', note: '', made: Date.now(), gone: 0 };
+    draft.type = 'log'; draft.fresh = []; draft = resume(draft); draft.q = '';
+    return `<form>${topBar(old ? t('回憶', 'Moment') : t('記一筆', 'New moment'), saveBtn(), 'close')}<div class="err" role="alert"></div>
+      <div class="field"><span class="label">${t('和誰', 'With')}</span><div class="chips" id="who" style="margin-bottom:8px">${pickList()}</div><input type="text" id="whoq" autocomplete="off" maxlength="80" placeholder="${t('輸入名字，找人或新增', 'Type a name to find or add')}" aria-label="${t('找人', 'Find a person')}"></div>
+      <div class="field"><span class="label">${t('做了什麼', 'What')}</span><div class="chips">${KINDS.map(k => chip('kind', k[0], k[3] + ' ' + t(k[1], k[2]), draft.kind === k[0])).join('')}</div></div>
+      ${area('note', t('想記住的事', 'What to remember'), draft.note)}
+      <div class="field"><span class="label">${t('哪一天', 'When')}</span><div class="row"><span class="chips" id="days" style="flex-wrap:nowrap">${dayChips()}</span><input type="date" data-f="date" value="${h(draft.date)}" aria-label="${t('日期', 'Date')}"></div></div>
+      ${text('place', t('地點', 'Place'), draft.place)}</form>
+      ${old ? `<button class="btn danger wide" data-act="dellog">${t('刪除這筆', 'Delete this moment')}</button>` : ''}`;
   },
-  logs: () => topBar(t('所有紀錄', 'All logs')) + (data.logs.length ? `<input type="search" id="logq" value="${h(view.logq)}" placeholder="${t('搜尋人、地點、內容', 'Search people, places, notes')}" aria-label="${t('搜尋紀錄', 'Search logs')}" style="margin-bottom:12px">` : '') + `<div id="loglist">${logList()}</div>` + (data.people.length ? `<button class="fab" data-go="#/log">${t('記一筆', 'New log')}</button>` : ''),
-  settings: () => topBar(t('設定', 'Settings'))
+  logs: () => tabHead(t('回憶', 'Moments'), t(`${logs.length} 筆`, `${logs.length} saved`)) + (logs.length ? `<input type="search" id="logq" value="${h(view.logq)}" placeholder="${t('搜尋人、地點、內容', 'Search people, places, notes')}" aria-label="${t('搜尋回憶', 'Search moments')}"><div id="loglist">${logList()}</div>`
+    : `<div class="empty"><p>${t('還沒有回憶。見面、吃飯、聊天，都可以記一筆。', 'No moments yet. A chat, a meal, a favour: anything counts.')}</p><button class="btn main" data-go="#/log">${t('記第一筆', 'Log the first one')}</button></div>`),
+  settings: () => { const gone = trashed(); return tabHead(t('設定', 'Settings'), t('資料只在這台手機', 'Your data stays on this phone'))
+    + iosInstall() + `<h2 style="margin-top:0">${t('保護你的回憶', 'Protect your memories')}</h2><div class="card"><p>${t(`${people.length} 個人，${logs.length} 筆回憶`, `${people.length} people, ${logs.length} moments`)}</p><p class="sub" style="margin:4px 0 12px">${prefs.exported ? t('上次備份：', 'Last backup: ') + h(ago(isoDay(new Date(prefs.exported)))) : t('還沒有備份過。手機遺失或清除瀏覽器資料時，只有備份檔救得回來。', 'Never backed up. If the phone is lost or browser data is cleared, only a backup file can bring this back.')}</p>
+      <div class="btns"><button class="btn main" data-act="export">${t('備份成檔案', 'Back up to a file')}</button><button class="btn" data-act="import">${t('從備份加入', 'Add from a backup')}</button></div></div>
+      <div class="btns" style="margin-bottom:20px"><button class="btn" data-go="#/trash">${t('最近刪除', 'Recently deleted')}${gone.length ? `（${gone.length}）` : ''}</button><button class="btn" data-go="#/copies">${t('回到前幾天', 'Go back to an earlier day')}</button></div>`
+    + setRow('scene', t('風景', 'Scene'), [['auto', t('跟著日子變', 'Follow the calendar')], ...['spring', 'summer', 'autumn', 'winter', 'christmas', 'newyear', 'lunar', 'moon'].map(k => [k, t(SCENES[k].zh, SCENES[k].en)])], t(`今天是「${SCENES[sceneNow()].zh}」。有人生日那天會撒彩帶。點一下風景，會有東西經過。`, `Showing: ${SCENES[sceneNow()].en}. Confetti falls on birthdays. Tap the view and something passes by.`))
+    + setRow('snow', t('飄落的雪和花', 'Falling snow and petals'), [['off', t('關閉', 'Off')], ['light', t('少', 'Light')], ['medium', t('中', 'Medium')], ['heavy', t('多', 'Heavy')]], calm.matches ? t('手機開了「減少動態效果」，動畫已暫停。', 'Your phone’s Reduce Motion setting is on, so animations are paused.') : '')
+    + setRow('pass', t('自動有東西經過', 'Things pass by on their own'), [['on', t('開', 'On')], ['off', t('關', 'Off')]])
+    + setRow('theme', t('外觀', 'Appearance'), [['auto', t('跟著手機', 'Match phone')], ['light', t('白天', 'Day')], ['dark', t('夜晚', 'Night')]])
     + setRow('lang', '語言 Language', [['zh', '中文'], ['en', 'English']])
-    + setRow('theme', t('外觀', 'Appearance'), [['auto', t('跟著手機', 'Match phone')], ['light', t('雪天', 'Snowy day')], ['dark', t('雪夜', 'Snowy night')]])
-    + setRow('snow', t('下雪', 'Snow'), [['off', t('不下', 'Off')], ['light', t('小雪', 'Light')], ['medium', t('中雪', 'Medium')], ['heavy', t('大雪', 'Heavy')]], calm.matches ? t('手機開了「減少動態效果」，所以雪和動畫暫停了。', 'Your phone’s Reduce Motion setting is on, so snow and animations are paused.') : '')
-    + setRow('pass', t('誰會經過', 'Who passes by'), [['mix', t('輪流', 'Take turns')], ...Object.entries(PASSERS).map(([k, a]) => [k, t(a.zh, a.en)]), ['off', t('關閉', 'Off')]], t('點一下最下面的雪地，隨時叫一個出來。', 'Tap the snow at the bottom to call one any time.'))
-    + setRow('festive', t('聖誕燈飾', 'Christmas lights'), [['auto', t('只在十二月', 'December only')], ['on', t('一直開', 'Always')], ['off', t('關閉', 'Off')]])
-    + `<h2>${t('你的資料', 'Your data')}</h2><div class="note">${t(`${data.people.length} 個人，${data.logs.length} 筆紀錄。只存在這台裝置的這個瀏覽器，沒有上傳，也沒有密碼鎖。清除瀏覽器資料或換手機就會消失，請定期備份。`, `${data.people.length} people, ${data.logs.length} logs. Kept only in this browser on this device: nothing is uploaded, and there is no passcode. Clearing browser data or changing phones loses it, so back up regularly.`)}
-      <br><br>${t('iPhone：請先「加入主畫面」，再從主畫面打開並開始記錄。主畫面版和 Safari 版的資料是分開的。', 'iPhone: add this page to your Home Screen first, then open it from there and start logging. The Home Screen version and Safari keep separate data.')}</div>
-      <div class="btns"><button class="btn main" data-act="export">${t('備份成檔案', 'Back up to a file')}</button><button class="btn" data-act="import">${t('從備份加入', 'Add from a backup')}</button></div>
-      <p class="sub" style="margin:8px 0 20px">${t('從備份加入時會合併：同一筆以較新的為準，不會刪除現有資料。', 'Adding from a backup merges: the newer copy of each entry wins, and nothing here is removed.')}</p>
-      ${data.people.length ? `<button class="btn danger wide" data-act="wipe">${t('刪除所有資料', 'Delete everything')}</button>` : ''}`
+    + (people.length ? `<button class="btn danger wide" data-act="wipe">${t('刪除所有資料', 'Delete everything')}</button>` : ''); },
+  trash() {
+    const gone = trashed();
+    return topBar(t('最近刪除', 'Recently deleted')) + `<p class="sub" style="margin-bottom:14px">${t(`刪除後保留 ${TRASH_DAYS} 天，之後會永久消失。`, `Kept for ${TRASH_DAYS} days, then removed for good.`)}</p>`
+      + (gone.map(g => `<div class="card person"><span class="body"><span class="name">${h(g.title)}</span><span class="sub wrap block">${h(g.sub)}</span></span><button class="btn slim" data-act="restore" data-k="${g.kind}" data-v="${h(g.id)}">${t('復原', 'Restore')}</button></div>`).join('') || `<div class="empty"><p>${t('這裡是空的。', 'Nothing here.')}</p></div>`)
+      + (gone.length ? `<button class="btn danger wide" style="margin-top:12px" data-act="purge">${t('現在就永久刪除', 'Remove for good now')}</button>` : '');
+  },
+  copies: () => { safe.days().then(async days => { const el = $('#copies'); if (!el) return; const rows = []; for (const d of days) { const c = await safe.read(d); if (c) rows.push(`<div class="card person"><span class="body"><span class="name">${h(d.endsWith('~') ? showDay(d.slice(0, 10)) + t('（還原之前）', ' (before going back)') : showDay(d))}</span><span class="sub block">${t(`${c.people.filter(p => !p.gone).length} 個人，${c.logs.filter(l => !l.gone).length} 筆回憶`, `${c.people.filter(p => !p.gone).length} people, ${c.logs.filter(l => !l.gone).length} moments`)}</span></span><button class="btn slim" data-act="goto" data-v="${h(d)}">${t('回到這天', 'Go back')}</button></div>`); } el.innerHTML = rows.join('') || `<div class="empty"><p>${t('還沒有副本。存過東西之後就會有。', 'No copies yet. One is made after you save something.')}</p></div>`; });
+    return topBar(t('回到前幾天', 'Go back to an earlier day')) + `<p class="sub" style="margin-bottom:14px">${t('有變動的日子會自動留一份副本，保留最近 7 份。副本也在這台手機上，手機遺失時救不回來。', 'A copy is kept for each day you change something, up to 7. Copies are on this phone too, so they don’t help if the phone is lost.')}</p><div id="copies"></div>`; }
 };
+/** What the trash shows. Logs hidden only because their person was deleted come back with that person, so they are not listed. */
+const trashed = () => [...data.people.filter(p => p.gone).map(p => ({ kind: 'people', id: p.id, gone: p.gone, title: callName(p), sub: word(GROUPS, p.group) })),
+  ...data.logs.filter(l => l.gone).map(l => ({ kind: 'logs', id: l.id, gone: l.gone, title: kindPic(l.kind) + ' ' + word(KINDS, l.kind) + (l.place ? ' · ' + l.place : ''), sub: [showDay(l.date), ...l.who.map(id => data.people.find(p => p.id === id)).filter(Boolean).map(callName)].join(' · ') }))].sort((a, b) => b.gone - a.gone);
 const missing = () => topBar('') + `<div class="empty"><p>${t('這裡已經沒有東西了。', 'This is no longer here.')}</p><button class="btn" data-act="home">${t('回到首頁', 'Go to the list')}</button></div>`;
 
 /* ═══ 7. MOVING BETWEEN SCREENS (phone back button works) ═══ */
-let depth = 0, here = '';
+const TABS = ['#/', '#/logs', '#/settings'];
+let depth = 0, here = '', wantHome = false;
 const scrolls = {};
 function show(keepScroll) {
   const y = scrollY; draft = null; dirty = false;
-  here = location.hash || '#/';
+  const moved = here !== (location.hash || '#/'); here = location.hash || '#/';
   let r; try { r = here.slice(2).split('/').map(decodeURIComponent); } catch { r = ['']; }
-  $('#app').innerHTML = r[0] === 'p' ? (r[2] === 'edit' ? screens.editPerson(r[1]) : screens.person(r[1])) : r[0] === 'new' ? screens.editPerson()
-    : r[0] === 'log' ? (r[1] === 'with' ? screens.editLog('', r[2]) : screens.editLog(r[1])) : r[0] === 'logs' ? screens.logs() : r[0] === 'settings' ? screens.settings() : screens.home();
+  const plain = { new: () => screens.editPerson(), logs: screens.logs, settings: screens.settings, trash: screens.trash, copies: screens.copies }[r[0]];
+  const html = r[0] === 'p' ? (r[2] === 'edit' ? screens.editPerson(r[1]) : screens.person(r[1])) : r[0] === 'log' ? (r[1] === 'with' ? screens.editLog('', r[2]) : screens.editLog(r[1])) : plain ? plain() : screens.home();
+  const tab = r[0] === '' || !['p', 'log'].includes(r[0]) && !plain ? '#/' : here;
+  document.body.classList.toggle('tabs-on', TABS.includes(tab));
+  $('#tabs').innerHTML = [['#/', 'people', t('朋友', 'People')], ['#/logs', 'list', t('回憶', 'Moments')], ['#/log', 'plus', t('記一筆', 'New moment')], ['#/settings', 'gear', t('設定', 'Settings')]]
+    .map(x => x[1] === 'plus' ? `<button class="plus" data-go="#/log" aria-label="${x[2]}"><span>${I.plus}</span></button>` : `<button data-tab="${x[0]}"${x[0] === tab ? ' aria-current="page"' : ''}>${I[x[1]]}${x[2]}</button>`).join('');
+  const app = $('#app'); app.innerHTML = html;
+  if (moved) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); $('h1', app)?.focus({ preventScroll: true }); }
   scrollTo(0, keepScroll ? y : scrolls[here] || 0);
+  paintScene();
 }
-function go(hash) { scrolls[here] = scrollY; delete scrolls[hash]; history.pushState({ d: ++depth }, '', hash); show(); }
+function go(hash) { closeSheet(); scrolls[here] = scrollY; delete scrolls[hash]; history.pushState({ d: ++depth }, '', hash); show(); }
 function swap(hash) { history.replaceState({ d: depth }, '', hash); show(); }
 function back() { dirty = false; depth > 0 ? history.back() : swap('#/'); }
+function home() { dirty = false; if (depth > 0) { wantHome = true; history.go(-depth); } else swap('#/'); }
+function tabTo(hash) { if (hash === here) return scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); hash === '#/' ? home() : here === '#/' ? go(hash) : swap(hash); }
+const dropDraft = () => { clearTimeout(draftTimer); try { localStorage.removeItem('ml-draft'); } catch {} };
 const LEAVE = () => ask(t('還沒儲存，要放棄這些內容嗎？', 'You haven’t saved. Discard what you wrote?'), t('放棄', 'Discard'), t('繼續寫', 'Keep writing'));
 addEventListener('popstate', async e => {
+  closeSheet();
   if (dirty) {           // phone back button on an unsaved form: stay, then ask
     history.pushState({ d: depth }, '', here);
-    if (await LEAVE()) back();
+    if (await LEAVE()) { dropDraft(); back(); }
     return;
   }
-  depth = e.state?.d || 0; show();
+  depth = e.state?.d || 0;
+  if (wantHome) { wantHome = false; if ((location.hash || '#/') !== '#/') return swap('#/'); }
+  show();
 });
-addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+/* Unfinished forms are kept as you type, so closing the app doesn't lose them. */
+let draftTimer;
+const keepDraft = () => { if (dirty && draft) try { localStorage.setItem('ml-draft', JSON.stringify({ hash: here, draft })); } catch {} };
+const touch = () => { dirty = true; clearTimeout(draftTimer); draftTimer = setTimeout(keepDraft, 400); };
 
 /* ═══ 8. MESSAGES ═══ */
 let toastTimer;
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 3200); }
-function ask(msg, yes, no = t('取消', 'Cancel')) {
+/** Short message at the bottom. With undo, shows a button that runs it. */
+function toast(msg, undo) {
+  const el = $('#toast'); el.innerHTML = `<span>${h(msg)}</span>${undo ? `<button>${t('復原', 'Undo')}</button>` : ''}`;
+  if (undo) $('button', el).onclick = () => { el.classList.remove('on'); undo(); };
+  el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), undo ? 7000 : 2600);
+}
+function ask(msg, yes, no = t('取消', 'Cancel'), danger = true) {
   const d = $('#ask'); if (d.open) return Promise.resolve(false);
-  $('p', d).textContent = msg; const [n, y] = $$('button', d); n.textContent = no; y.textContent = yes; y.className = 'btn danger';
+  $('p', d).textContent = msg; const [n, y] = $$('button', d); n.textContent = no; y.textContent = yes; y.className = 'btn ' + (danger ? 'danger' : 'main');
   d.showModal();
   // Answer from the button itself: the dialog's own 'close' event arrives late and could answer the next question.
   return new Promise(ok => { const end = v => { d.close(); ok(v); }; n.onclick = () => end(false); y.onclick = () => end(true); d.oncancel = e => { e.preventDefault(); end(false); }; });
 }
+const closeSheet = () => { const s = $('#sheet'); if (s.open) s.close(); };
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 
 /* ═══ 9. BACKUP ═══ */
 async function exportData() {
@@ -457,48 +653,52 @@ async function exportData() {
     try { await navigator.share({ files: [file] }); shared = true; } catch (e) { if (e.name === 'AbortError') return; }
   }
   if (!shared) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
-  prefs.changes = 0; savePrefs(); show(true); toast(t('備份檔已匯出', 'Backup file exported'));
+  prefs.changes = 0; prefs.backed = prefs.exported = Date.now(); savePrefs(); if (!draft) show(true); toast(t('備份檔已匯出', 'Backup file exported'));
 }
 async function importData(file) {
   let got; try { got = JSON.parse(await file.text()); } catch {}
   if (!got || got.app !== 'memory-log') return toast(t('這不是 Memory Log 的備份檔', 'That isn’t a Memory Log backup file'));
   got = clean.all(got);
-  const merge = (mine, theirs) => { const m = new Map(mine.map(x => [x.id, x])); for (const x of theirs) if (!m.has(x.id) || x.edited > m.get(x.id).edited) m.set(x.id, x); return [...m.values()]; };
-  if (commit(clean.all({ people: merge(data.people, got.people), logs: merge(data.logs, got.logs) }))) { show(true); toast(t(`已讀入 ${got.people.length} 個人、${got.logs.length} 筆紀錄`, `Read ${got.people.length} people and ${got.logs.length} logs`)); }
+  const before = data, merge = (mine, theirs) => { const m = new Map(mine.map(x => [x.id, x])); for (const x of theirs) if (!m.has(x.id) || x.edited > m.get(x.id).edited) m.set(x.id, x); return [...m.values()]; };
+  if (commit(clean.all({ people: merge(data.people, got.people), logs: merge(data.logs, got.logs) }))) { show(true); toast(t(`已讀入 ${got.people.length} 個人、${got.logs.length} 筆回憶`, `Read ${got.people.length} people and ${got.logs.length} moments`), () => { if (commit(before)) show(true); }); }
 }
 
 /* ═══ 10. TAPS AND TYPING ═══ */
 const press = (btn, on) => btn.setAttribute('aria-pressed', on);
-const one = (btn, key, canClear) => { const v = canClear && draft[key] === btn.dataset.v ? '' : btn.dataset.v; draft[key] = v; dirty = true; $$(`[data-act="${btn.dataset.act}"]`).forEach(b => press(b, b.dataset.v === v)); };
-const filter = (btn, key) => { view[key] = view[key] === btn.dataset.v ? '' : btn.dataset.v; $$(`[data-act="${btn.dataset.act}"]`).forEach(b => press(b, b.dataset.v === view[key])); $('#list').innerHTML = homeList(); };
+const one = (btn, key, canClear) => { const v = canClear && draft[key] === btn.dataset.v ? '' : btn.dataset.v; draft[key] = v; touch(); $$(`[data-act="${btn.dataset.act}"]`).forEach(b => press(b, b.dataset.v === v)); };
+const filter = (btn, key) => { view[key] = view[key] === btn.dataset.v ? '' : btn.dataset.v; $$(`[data-act="${btn.dataset.act}"]`).forEach(b => press(b, b.dataset.v === view[key])); redraw(); };
+const redraw = () => { $('#list').innerHTML = homeList(); $('#filterbtn').innerHTML = filterBtn(); };
+const undoGone = (kind, id) => () => { if (setGone(kind, [id], 0) && !draft) show(true); };
 const actions = {
-  back: async () => { if (!dirty || await LEAVE()) back(); },
-  home: () => swap('#/'),
+  back: async () => { if (!dirty) return back(); if (await LEAVE()) { dropDraft(); back(); } },
+  home, dropdraft: () => { dropDraft(); show(true); },
+  filters: () => { const s = $('#sheet'); s.innerHTML = filterSheet(); s.showModal(); }, closesheet: closeSheet,
+  clear: () => { Object.assign(view, { q: '', group: '', status: '', tag: '' }); closeSheet(); show(true); },
+  sort: b => { prefs.sort = b.dataset.v; savePrefs(); $$('[data-act="sort"]').forEach(x => press(x, x === b)); redraw(); },
   fgroup: b => filter(b, 'group'), fstatus: b => filter(b, 'status'), ftag: b => filter(b, 'tag'),
   group: b => one(b, 'group'), kind: b => one(b, 'kind'), status: b => one(b, 'status', true),
-  tag: b => { const v = b.dataset.v, on = !draft.tags.includes(v); draft.tags = on ? [...draft.tags, v] : draft.tags.filter(x => x !== v); press(b, on); dirty = true; },
-  addtag: () => { const el = $('#newtag'), v = el.value.trim().replace(/^#+/, ''); if (!v) return; if (!draft.tags.includes(v)) draft.tags.push(v); el.value = ''; dirty = true; $('#tags').innerHTML = tagChips(); },
-  who: b => { const v = b.dataset.v, on = !draft.who.includes(v); draft.who = on ? [...draft.who, v] : draft.who.filter(x => x !== v); dirty = true; if (on && draft.q) { draft.q = $('#whoq').value = ''; $('#who').innerHTML = pickList(); } else press(b, on); },
-  fresh: () => { const p = clean.person({ id: newId(), nick: draft.q.trim(), group: 'work', made: Date.now(), edited: Date.now() }); if (!p) return; draft.fresh.push(p); draft.who.push(p.id); draft.q = $('#whoq').value = ''; dirty = true; $('#who').innerHTML = pickList(); },
-  set: b => { prefs[b.dataset.k] = b.dataset.v; savePrefs(); paintScene(); if (b.dataset.k === 'pass') { schedule(); if (b.dataset.v !== 'off') passBy(b.dataset.v); } show(true); $(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`)?.focus({ preventScroll: true }); },
+  day: b => { draft.date = $('[data-f=date]').value = b.dataset.v; touch(); $('#days').innerHTML = dayChips(); },
+  tag: b => { const v = b.dataset.v, on = !draft.tags.includes(v); draft.tags = on ? [...draft.tags, v] : draft.tags.filter(x => x !== v); press(b, on); touch(); },
+  addtag: () => { const el = $('#newtag'), v = el.value.trim().replace(/^#+/, ''); if (!v) return; if (!draft.tags.includes(v)) draft.tags.push(v); el.value = ''; touch(); $('#tags').innerHTML = tagChips(); },
+  who: b => { const v = b.dataset.v, on = !draft.who.includes(v); draft.who = on ? [...draft.who, v] : draft.who.filter(x => x !== v); touch(); if (on && draft.q) { draft.q = $('#whoq').value = ''; $('#who').innerHTML = pickList(); } else press(b, on); },
+  fresh: () => { const p = clean.person({ id: newId(), nick: draft.q.trim(), group: 'work', made: Date.now(), edited: Date.now() }); if (!p) return; draft.fresh.push(p); draft.who.push(p.id); draft.q = $('#whoq').value = ''; touch(); $('#who').innerHTML = pickList(); },
+  set: b => { const k = b.dataset.k, v = b.dataset.v; prefs[k] = v; savePrefs(); show(true); if (k === 'pass') schedule(); if (k === 'scene') { scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(passBy, 500); } $(`[data-k="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); },
   export: exportData, import: () => $('#file').click(),
-  delperson: async () => {
-    const id = draft.id, name = callName(person(id)), n = data.logs.filter(l => l.who.length === 1 && l.who[0] === id).length;
-    if (!await ask(t(`刪除 ${name}？只和這個人有關的 ${n} 筆紀錄也會刪除，無法復原。`, `Delete ${name}? ${n} log(s) with only this person will go too. This can’t be undone.`), t('刪除', 'Delete'))) return;
-    if (commit(clean.all({ people: data.people.filter(p => p.id !== id), logs: data.logs }))) { dirty = false; swap('#/'); toast(t('已刪除', 'Deleted')); }
-  },
-  dellog: async () => { const id = draft.id; if (await ask(t('刪除這筆紀錄？無法復原。', 'Delete this log? This can’t be undone.'), t('刪除', 'Delete')) && commit({ ...data, logs: data.logs.filter(l => l.id !== id) })) { back(); toast(t('已刪除', 'Deleted')); } },
-  wipe: async () => { if (await ask(t(`刪除全部 ${data.people.length} 個人和 ${data.logs.length} 筆紀錄？沒有備份就救不回來。`, `Delete all ${data.people.length} people and ${data.logs.length} logs? Without a backup they can’t be recovered.`), t('全部刪除', 'Delete everything')) && commit({ people: [], logs: [] })) { prefs.changes = 0; savePrefs(); show(); toast(t('已全部刪除', 'Everything deleted')); } }
+  delperson: () => { const id = draft.id, name = callName(person(id)); if (setGone('people', [id], Date.now())) { dropDraft(); home(); toast(t(`已刪除 ${name}`, `Deleted ${name}`), undoGone('people', id)); } },
+  dellog: () => { const id = draft.id; if (setGone('logs', [id], Date.now())) { dropDraft(); back(); toast(t('已刪除', 'Deleted'), undoGone('logs', id)); } },
+  restore: b => { if (setGone(b.dataset.k, [b.dataset.v], 0)) { show(true); toast(b.dataset.k === 'people' || logs.some(l => l.id === b.dataset.v) ? t('已復原', 'Restored') : t('已復原，但要先復原這筆裡的人才看得到', 'Restored. It will show once you also restore the person in it')); } },
+  purge: async () => { if (!await ask(t('永久刪除這些內容？每天的副本也會一起清掉，之後救不回來。', 'Remove these for good? The daily copies are cleared too, so this can’t be undone.'), t('永久刪除', 'Remove for good'))) return; if (commit(clean.all({ people: data.people.filter(p => !p.gone), logs: data.logs.filter(l => !l.gone) }))) { await safe.reset(); show(true); toast(t('已永久刪除', 'Removed for good')); } },
+  goto: async b => { const c = await safe.read(b.dataset.v); if (!c || !await ask(t('把所有內容換成這一天的樣子？現在的內容會另外留一份，可以再換回來。', 'Change everything back to how it was that day? A copy of what you have now is kept, so you can return.'), t('回到這天', 'Go back'), undefined, false)) return; await safe.save(isoDay() + '~'); if (commit(c)) { show(); toast(t('已回到那一天', 'Done')); } },
+  wipe: async () => { if (!await ask(t(`刪除全部 ${people.length} 個人和 ${logs.length} 筆回憶？${TRASH_DAYS} 天內可以在「最近刪除」復原。`, `Delete all ${people.length} people and ${logs.length} moments? You can restore them from Recently deleted for ${TRASH_DAYS} days.`), t('全部刪除', 'Delete everything'))) return; const before = data, now = Date.now(), all = x => x.gone ? x : { ...x, gone: now, edited: now }; if (commit({ people: data.people.map(all), logs: data.logs.map(all) })) { dropDraft(); show(); toast(t('已全部刪除', 'Everything deleted'), () => { if (commit(before)) show(true); }); } }
 };
-$('#app').addEventListener('click', e => { const b = e.target.closest('[data-go],[data-act]'); if (!b) return; b.dataset.go ? go(b.dataset.go) : actions[b.dataset.act](b); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go],[data-act],[data-tab]'); if (!b) return; b.dataset.go ? go(b.dataset.go) : b.dataset.tab ? tabTo(b.dataset.tab) : actions[b.dataset.act](b); });
 // Only the list under a search box is redrawn, so Chinese/Japanese keyboards aren't interrupted while composing.
 $('#app').addEventListener('input', e => {
   const el = e.target;
   if (el.id === 'q') { view.q = el.value; $('#list').innerHTML = homeList(); }
   else if (el.id === 'logq') { view.logq = el.value; $('#loglist').innerHTML = logList(); }
   else if (el.id === 'whoq') { draft.q = el.value; $('#who').innerHTML = pickList(); }
-  else if (el.id === 'sort') { prefs.sort = el.value; savePrefs(); $('#list').innerHTML = homeList(); }
-  else if (el.dataset.f) { draft[el.dataset.f] = el.value; dirty = true; }
+  else if (el.dataset.f) { draft[el.dataset.f] = el.value; touch(); if (el.dataset.f === 'date') $('#days').innerHTML = dayChips(); }
 });
 $('#app').addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
@@ -507,8 +707,9 @@ $('#app').addEventListener('keydown', e => {
 });
 $('#app').addEventListener('submit', e => {
   e.preventDefault();
-  const fail = msg => { $('.err').textContent = msg; $('.err').scrollIntoView({ block: 'center' }); };
+  const fail = msg => { $('.err').textContent = msg; scrollTo(0, 0); };
   const now = Date.now(), put = (list, x) => list.some(o => o.id === x.id) ? list.map(o => o.id === x.id ? x : o) : [...list, x];
+  let next = back;
   if (draft.type === 'person') {
     if (!draft.name.trim() && !draft.nick.trim()) return fail(t('請填暱稱或名字', 'Enter a nickname or a full name'));
     if (!draft.bm !== !draft.bd) return fail(t('生日請選好月和日', 'Choose both a month and a day for the birthday'));
@@ -516,29 +717,42 @@ $('#app').addEventListener('submit', e => {
     const left = $('#newtag').value.trim().replace(/^#+/, ''); if (left && !draft.tags.includes(left)) draft.tags.push(left);
     const isNew = !person(draft.id), p = clean.person({ ...draft, name: draft.name.trim(), nick: draft.nick.trim(), bday: draft.bm ? draft.bm + '-' + draft.bd : '', edited: now });
     if (!commit({ ...data, people: put(data.people, p) })) return;
-    dirty = false; isNew ? swap('#/p/' + p.id) : back();
+    if (isNew) next = () => { dirty = false; swap('#/p/' + p.id); };
   } else {
-    if (!draft.who.length) return fail(t('請選至少一個人', 'Choose at least one person'));
+    if (!draft.who.some(id => person(id) || draft.fresh.some(p => p.id === id))) return fail(t('請選至少一個人', 'Choose at least one person'));
     const l = clean.log({ ...draft, place: draft.place.trim(), note: draft.note.trim(), edited: now });
     if (!l) return fail(t('請選日期', 'Choose a date'));
-    if (!commit({ people: [...data.people, ...draft.fresh.filter(p => l.who.includes(p.id))], logs: put(data.logs, l) })) return;
-    back();
+    if (!commit({ people: [...data.people, ...draft.fresh.filter(p => l.who.includes(p.id)).map(clean.person)], logs: put(data.logs, l) })) return;
   }
-  toast(t('已儲存', 'Saved'));
+  const b = $('.bar .main').getBoundingClientRect(); burst(document.body, b.left + b.width / 2, b.top + b.height / 2, [getComputedStyle(document.documentElement).getPropertyValue('--accent'), FALL_COLOUR[SCENES[sceneNow()].fall], '#F2B838'], 16, 60, 700);
+  navigator.vibrate?.(12);
+  dropDraft(); next(); toast(t('已儲存', 'Saved'));
 });
 $('#file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importData(f); });
-$('#ground').addEventListener('click', () => passBy(prefs.pass));
+$('#scene').addEventListener('click', () => passBy());
 // Same app open in another tab: pick up its changes so neither tab overwrites the other.
-addEventListener('storage', e => { if (e.key === 'ml-data' || e.key === null) { data = clean.all(readKey('ml-data')); if (!draft) show(true); } });
+addEventListener('storage', e => { if (e.key === 'ml-data' || e.key === null) { use(clean.all(readKey('ml-data'))); if (!draft) show(true); } });
 darkMq.addEventListener('change', paintScene); calm.addEventListener('change', paintScene);
-document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(passTimer) : schedule(5000));
+addEventListener('pagehide', keepDraft);
+let shownDay = isoDay();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { clearTimeout(passTimer); keepDraft(); return; }
+  schedule(4000); if (shownDay !== isoDay()) { shownDay = isoDay(); if (!draft) show(true); }   // reopened on another day: refresh "today", birthdays and season
+});
 
 /* ═══ 11. START ═══ */
-$('#splash').innerHTML = GLOBE() + '<b>Memory Log</b>';
-const hideSplash = () => { const s = $('#splash'); if (!s) return; s.classList.add('bye'); setTimeout(() => s.remove(), 500); };
-$('#splash').addEventListener('click', hideSplash); setTimeout(hideSplash, calm.matches ? 600 : 2200);
-buildScene(); paintScene(); schedule(4500);
-history.replaceState({ d: depth = history.state?.d || 0 }, '', location.hash || '#/'); show();
+history.replaceState({ d: depth = history.state?.d || 0 }, '', location.hash || '#/'); show(); schedule(2500);
+if (prefs.opened !== isoDay()) {   // the globe shows once a day; other times the app opens straight away
+  prefs.opened = isoDay(); savePrefs();
+  const s = document.createElement('button'); s.id = 'splash'; s.setAttribute('aria-label', 'Memory Log'); s.innerHTML = GLOBE(sceneNow()) + '<b>Memory Log</b>'; document.body.append(s);
+  const bye = () => { s.classList.add('bye'); setTimeout(() => s.remove(), 400); };
+  s.addEventListener('click', bye); setTimeout(bye, calm.matches ? 400 : 1300);
+}
+(async () => {   // main data missing or damaged, but a daily copy exists: offer it
+  if (stored && Array.isArray(stored.people)) return;
+  if (readRaw('ml-data')) try { localStorage.setItem('ml-data-broken', readRaw('ml-data')); } catch {}
+  for (const d of await safe.days()) { const c = await safe.read(d); if (c?.people.length) { if (await ask(t(`找不到你的資料，但有 ${showDay(d.slice(0, 10))} 的副本。要用它還原嗎？`, `Your data is missing, but there is a copy from ${showDay(d.slice(0, 10))}. Restore it?`), t('還原', 'Restore'), undefined, false) && commit(c)) show(); return; } }
+})();
 </script>
 </body>
 </html>
